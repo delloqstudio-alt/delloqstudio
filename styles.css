@@ -347,6 +347,23 @@ footer {
   background: radial-gradient(ellipse 680px 320px at 50% 50%, rgba(200, 26, 118, 0.16), transparent 68%);
 }
 
+/* Center CTA section & headings cleanly */
+.cta {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cta h2,
+.cta h2 * {
+  margin-inline: 0;
+  padding-inline: 0;
+  transform: none;
+  left: 0;
+  text-indent: 0;
+}
+
 /* Selection & Scrollbar */
 ::selection {
   background: #FF2E9A;

@@ -157,6 +157,35 @@
       </div>
     </div>
 
+    <!-- SCROLLYTELLING 3D SHOWCASE (11 Real-Time Rendering Layers) -->
+    <section id="showcase-track" aria-label="Interactive 3D rendering showcase">
+      <div id="showcase-stage">
+        <canvas id="showcase-canvas"></canvas>
+        <div class="showcase-hud">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="max-w-sm">
+              <div class="font-mono text-[10px] tracking-[0.18em] text-orange uppercase mb-1.5">Real-Time WebGL Showcase</div>
+              <div class="font-mono text-[11px] text-white/75" id="showcase-step-num">01 / 11</div>
+            </div>
+            <div id="showcase-pills" class="showcase-pills"></div>
+          </div>
+
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <div class="max-w-lg">
+              <h2 id="showcase-title" class="font-serif text-4xl sm:text-5xl md:text-6xl leading-[1.02] text-white">Displacement mapping</h2>
+              <p id="showcase-desc" class="text-sm text-white/75 mt-2">Flat cliffs become cracked rock.</p>
+            </div>
+            <div class="space-y-2 w-full sm:w-auto">
+              <div class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/55">Scroll to unlock layers | Drag to orbit</div>
+              <div class="showcase-progress-rail">
+                <div id="showcase-progress-fill" class="showcase-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SERVICES -->
     <section id="services" class="px-6 md:px-10 py-28 max-w-6xl mx-auto">
       <div class="reveal mb-12">
@@ -1216,5 +1245,7 @@ document.getElementById('reset-form-btn').addEventListener('click', () => {
   form.classList.remove('hidden');
 });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="showcase.js"></script>
 </body>
 </html>

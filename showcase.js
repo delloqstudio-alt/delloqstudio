@@ -34,10 +34,13 @@
     { id: '11', name: 'Emissive + bloom', desc: 'The lanterns glow.' }
   ];
 
-  pillsEl.innerHTML = CHAPTERS.map((c, i) => `
-    <button type="button" class="layer-pill" data-chapter="${i}">${c.id} ${c.name}</button>
-  `).join('');
-  const pillButtons = Array.from(pillsEl.querySelectorAll('.layer-pill'));
+  let pillButtons = [];
+  if (pillsEl) {
+    pillsEl.innerHTML = CHAPTERS.map((c, i) => `
+      <button type="button" class="layer-pill" data-chapter="${i}">${c.id} ${c.name}</button>
+    `).join('');
+    pillButtons = Array.from(pillsEl.querySelectorAll('.layer-pill'));
+  }
 
   let targetP = 0;
   let currentP = 0;
@@ -63,12 +66,14 @@
     window.scrollTo({ top: startY + clamp01(p) * maxScroll, behavior: 'smooth' });
   }
 
-  pillsEl.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-chapter]');
-    if (!btn) return;
-    const idx = Number(btn.dataset.chapter);
-    scrollToProgress(idx / (CHAPTERS.length - 1));
-  });
+  if (pillsEl) {
+    pillsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-chapter]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.chapter);
+      scrollToProgress(idx / (CHAPTERS.length - 1));
+    });
+  }
 
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {

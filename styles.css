@@ -388,7 +388,7 @@ footer {
    ========================================================================= */
 #showcase-track {
   position: relative;
-  height: 360vh;
+  height: 520vh;
   z-index: 3;
 }
 
@@ -485,6 +485,8 @@ footer {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  max-width: 680px;
+  justify-content: flex-end;
   pointer-events: auto;
 }
 

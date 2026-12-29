@@ -21,10 +21,17 @@
   if (!track || !stage || !strip) return;
 
   const CHAPTERS = [
-    { id: '01', name: 'Perspective', desc: 'Built for wide canvases and focused detail.' },
-    { id: '02', name: 'Motion', desc: 'Smooth horizontal flow driven by scroll or swipe.' },
-    { id: '03', name: 'Precision', desc: 'Responsive layouts crafted across every screen.' },
-    { id: '04', name: 'Endurance', desc: 'Interfaces designed to hold attention and scale.' }
+    { id: '01', name: 'Displacement mapping', desc: 'Flat cliffs become cracked rock.' },
+    { id: '02', name: 'Fractal trees', desc: 'Branches that split into smaller branches.' },
+    { id: '03', name: 'Alpha masking', desc: 'Leaves, ferns and vines cut out of flat cards.' },
+    { id: '04', name: 'Procedural textures', desc: 'Wood grain, bark and moss.' },
+    { id: '05', name: 'Soft shadows (PCSS)', desc: 'The railing shades the deck.' },
+    { id: '06', name: 'Ambient occlusion (GTAO)', desc: 'Darker where things meet.' },
+    { id: '07', name: 'Planar reflection', desc: 'The pool becomes a mirror.' },
+    { id: '08', name: 'Flow map', desc: 'The water moves.' },
+    { id: '09', name: 'Particle system', desc: 'Mist and spray under the falls.' },
+    { id: '10', name: 'Volumetric lighting', desc: 'Haze and light shafts.' },
+    { id: '11', name: 'Emissive + bloom', desc: 'The lanterns glow.' }
   ];
 
   pillsEl.innerHTML = CHAPTERS.map((c, i) => `
@@ -148,7 +155,7 @@
     if (idx !== activeIdx) {
       activeIdx = idx;
       const ch = CHAPTERS[idx];
-      stepNumEl.textContent = `${ch.id} / 0${CHAPTERS.length}`;
+      if (stepNumEl) stepNumEl.textContent = `${ch.id} / ${CHAPTERS.length}`;
       titleEl.textContent = ch.name;
       descEl.textContent = ch.desc;
       pillButtons.forEach((b, i) => b.classList.toggle('active', i === idx));
@@ -161,10 +168,17 @@
     const x = -currentP * maxPan;
     strip.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
 
+    // Subtle live atmospheric response across the 11 chapters
+    const contrast = 1.02 + Math.min(1, currentP * 2.2) * 0.1;
+    const saturate = 1.0 + Math.sin(currentP * Math.PI) * 0.14;
+    const bright = 0.96 + (currentP > 0.72 ? (currentP - 0.72) * 0.35 : 0);
+    strip.style.filter = `contrast(${contrast.toFixed(3)}) saturate(${saturate.toFixed(3)}) brightness(${bright.toFixed(3)})`;
+
     // Subtle parallax shift on sunset glow overlay
     if (sun) {
-      const sunX = (0.5 - currentP) * 12;
+      const sunX = (0.5 - currentP) * 14;
       sun.style.transform = `translate3d(${sunX.toFixed(2)}%, 0, 0)`;
+      sun.style.opacity = (0.55 + currentP * 0.45).toFixed(2);
     }
 
     updateHUD(currentP);

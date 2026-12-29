@@ -161,7 +161,7 @@
     const colorTex = new THREE.CanvasTexture(colorCanvas);
     colorTex.wrapS = colorTex.wrapT = THREE.RepeatWrapping;
     colorTex.repeat.set(1.5, 1.2);
-    colorTex.colorSpace = THREE.SRGBColorSpace;
+    colorTex.encoding = THREE.sRGBEncoding;
 
     return { dispTex, colorTex, heightCanvas };
   }
@@ -192,7 +192,7 @@
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
     tex.repeat.set(2.5, 2.0);
-    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.encoding = THREE.sRGBEncoding;
     return tex;
   }
 
@@ -218,7 +218,7 @@
     ctx.putImageData(img, 0, 0);
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.encoding = THREE.sRGBEncoding;
     return tex;
   }
 
@@ -253,7 +253,7 @@
       ctx.restore();
     }
     const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.encoding = THREE.sRGBEncoding;
     return tex;
   }
 
@@ -284,7 +284,7 @@
       ctx.restore();
     }
     const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.encoding = THREE.sRGBEncoding;
     return tex;
   }
 
@@ -333,11 +333,11 @@
     format: THREE.RGBAFormat
   });
 
-  // Lights
-  const hemiLight = new THREE.HemisphereLight('#7f69a8', '#1f1626', 0.55);
-  scene.add(hemiLight);
+    // Bright ambient baseline so scenery is immediately visible at scroll 0
+    const hemiLight = new THREE.HemisphereLight('#b59be0', '#2b2038', 0.95);
+    scene.add(hemiLight);
 
-  const keyLight = new THREE.DirectionalLight('#ffd6b3', 1.6);
+    const keyLight = new THREE.DirectionalLight('#ffe1c4', 2.0);
   keyLight.position.set(11, 16, 9);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(1024, 1024);
@@ -946,8 +946,8 @@
     const l10 = smoothRange(p, s * 8.9, s * 10.0);    // Volumetric lighting
     const l11 = smoothRange(p, s * 9.8, 0.98);        // Emissive + bloom
 
-    // 1. Cliffs displace flat -> cracked rock
-    cliffUniforms.uDisplace.value = l1;
+    // 1. Cliffs displace flat -> cracked rock (slight relief visible immediately)
+    cliffUniforms.uDisplace.value = Math.max(0.18, l1);
     cliffUniforms.uTexMix.value = l4;
     cliffUniforms.uAo.value = l6;
 
@@ -976,7 +976,7 @@
     }
 
     // 5. Soft shadow intensity on the deck
-    keyLight.intensity = 1.05 + l5 * 0.85;
+    keyLight.intensity = 1.4 + l5 * 0.9;
     keyLight.shadow.radius = 2.0 + l5 * 4.0;
 
     // 6. Ambient occlusion contact decals

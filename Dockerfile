@@ -4,8 +4,8 @@ FROM nginx:alpine
 COPY index.html /usr/share/nginx/html/index.html
 COPY styles.css /usr/share/nginx/html/styles.css
 COPY showcase.js /usr/share/nginx/html/showcase.js
-COPY assets/process-studio.jpg /usr/share/nginx/html/assets/process-studio.jpg
-COPY assets/landscape-panorama.jpg /usr/share/nginx/html/assets/landscape-panorama.jpg
+COPY landscape-panorama.jpg /usr/share/nginx/html/landscape-panorama.jpg
+COPY assets/ /usr/share/nginx/html/assets/
 
 EXPOSE 80
 

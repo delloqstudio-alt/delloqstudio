@@ -1195,7 +1195,7 @@ document.getElementById('clear-inquiries-btn').addEventListener('click', () => {
   showToast('Local history cleared');
 });
 
-form.addEventListener('submit', (e) => {
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
   errEl.classList.add('hidden');
   const name = document.getElementById('f-name').value.trim();
@@ -1220,22 +1220,44 @@ form.addEventListener('submit', (e) => {
   submitText.textContent = 'Sending...';
   spinner.classList.remove('hidden');
 
-  setTimeout(() => {
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name,
+        company: company || null,
+        email,
+        budget,
+        service,
+        message
+      })
+    });
+
+    if (!res.ok) {
+      const detail = await res.text();
+      throw new Error(detail || `Request failed (${res.status})`);
+    }
+
     const items = load();
     items.unshift({ name, company, email, budget, service, message, createdAt: new Date().toISOString() });
     localStorage.setItem(KEY, JSON.stringify(items.slice(0, 20)));
     syncSaved();
 
-    submitBtn.disabled = false;
-    submitText.textContent = 'Send Message';
-    spinner.classList.add('hidden');
-
     document.getElementById('success-name').textContent = name;
     document.getElementById('success-service').textContent = service;
     form.classList.add('hidden');
     success.classList.remove('hidden');
-    showToast('Inquiry sent & saved');
-  }, 600);
+    showToast('Inquiry sent');
+  } catch (err) {
+    console.error('Contact submit error:', err);
+    errEl.textContent = 'Could not send your message right now. Please email delloqstudio@gmail.com or try again.';
+    errEl.classList.remove('hidden');
+  } finally {
+    submitBtn.disabled = false;
+    submitText.textContent = 'Send Message';
+    spinner.classList.add('hidden');
+  }
 });
 
 document.getElementById('reset-form-btn').addEventListener('click', () => {

@@ -22,6 +22,37 @@ const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
 const SUPABASE_KEY = process.env.SUPABASE_KEY || '';
 const ANALYTICS_SALT = process.env.ANALYTICS_SALT || SUPABASE_URL || 'delloq-analytics';
 
+// Simple in-memory rate limit for contact submissions (max 6 / 10 min per IP)
+const contactHits = new Map();
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX = 6;
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const key = ip || 'unknown';
+  const entry = contactHits.get(key) || [];
+  const fresh = entry.filter((t) => now - t < RATE_WINDOW_MS);
+  if (fresh.length >= RATE_MAX) {
+    contactHits.set(key, fresh);
+    return true;
+  }
+  fresh.push(now);
+  contactHits.set(key, fresh);
+  if (contactHits.size > 5000) {
+    for (const [k, times] of contactHits.entries()) {
+      if (times.every((t) => now - t >= RATE_WINDOW_MS)) contactHits.delete(k);
+    }
+  }
+  return false;
+}
+
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
+};
+
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -36,6 +67,7 @@ const MIME = {
 
 function sendJson(res, status, data) {
   res.writeHead(status, {
+    ...SECURITY_HEADERS,
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store'
   });
@@ -119,6 +151,10 @@ async function handleContact(req, res) {
     return sendJson(res, 500, { error: 'Server database environment variables are not configured.' });
   }
 
+  if (isRateLimited(getClientIp(req))) {
+    return sendJson(res, 429, { error: 'Too many requests. Please try again in a few minutes.' });
+  }
+
   let raw = '';
   for await (const chunk of req) {
     raw += chunk;
@@ -132,6 +168,11 @@ async function handleContact(req, res) {
     payload = JSON.parse(raw);
   } catch {
     return sendJson(res, 400, { error: 'Invalid JSON body.' });
+  }
+
+  // Honeypot anti-bot trap: silently accept if filled
+  if (payload.website && String(payload.website).trim() !== '') {
+    return sendJson(res, 201, { ok: true });
   }
 
   const name = String(payload.name || '').trim().slice(0, 200);
@@ -194,7 +235,10 @@ function serveStatic(req, res) {
       return res.end('Not Found');
     }
     const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+    res.writeHead(200, {
+      ...SECURITY_HEADERS,
+      'Content-Type': MIME[ext] || 'application/octet-stream'
+    });
     fs.createReadStream(filePath).pipe(res);
 
     if (req.method === 'GET' && ext === '.html') {

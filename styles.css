@@ -133,25 +133,133 @@ footer {
   letter-spacing: 0.02em;
   color: var(--cream);
   text-shadow: 0 10px 36px rgba(0, 0, 0, 0.65), 0 0 28px rgba(212, 161, 74, 0.26);
+}
+
+.intro-letter {
+  position: relative;
+  display: inline-block;
   opacity: 0;
-  transform: scale(0.1) rotate(-8deg);
+  will-change: transform, opacity;
+}
+
+/* 1. D enters from the left corner */
+.intro-letter.anim-d {
+  animation: dFromLeftCorner 0.62s cubic-bezier(0.2, 1.38, 0.35, 1) forwards;
+}
+@keyframes dFromLeftCorner {
+  0%   { opacity: 0; transform: translate3d(-46vw, 38vh, 0) scale(0.4) rotate(-22deg); }
+  68%  { opacity: 1; transform: translate3d(8px, -6px, 0) scale(1.08) rotate(3deg); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
+
+/* 2. E drops in from the top */
+.intro-letter.anim-e {
+  animation: eFromTop 0.56s cubic-bezier(0.2, 1.4, 0.35, 1) forwards;
+}
+@keyframes eFromTop {
+  0%   { opacity: 0; transform: translate3d(0, -52vh, 0) scale(0.75) rotate(10deg); }
+  68%  { opacity: 1; transform: translate3d(0, 10px, 0) scale(1.06, 0.92) rotate(-2deg); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
+
+/* 3. First L slides in from the left side */
+.intro-letter.anim-l1 {
+  animation: l1FromLeft 0.54s cubic-bezier(0.2, 1.35, 0.35, 1) forwards;
+}
+@keyframes l1FromLeft {
+  0%   { opacity: 0; transform: translate3d(-56vw, 0, 0) skewX(-16deg); }
+  72%  { opacity: 1; transform: translate3d(10px, 0, 0) skewX(6deg); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) skewX(0deg); }
+}
+
+/* 4. Second L slides in from the right side */
+.intro-letter.anim-l2 {
+  animation: l2FromRight 0.54s cubic-bezier(0.2, 1.35, 0.35, 1) forwards;
+}
+@keyframes l2FromRight {
+  0%   { opacity: 0; transform: translate3d(56vw, 0, 0) skewX(16deg); }
+  72%  { opacity: 1; transform: translate3d(-10px, 0, 0) skewX(-6deg); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) skewX(0deg); }
+}
+
+/* 5. O starts as the WHOLE screen and slams down in rapid speed */
+.intro-letter.anim-o {
+  animation: oScreenShrink 0.5s cubic-bezier(0.16, 0.95, 0.32, 1.15) forwards;
+}
+@keyframes oScreenShrink {
+  0%   { opacity: 0.92; transform: scale(18); color: var(--gold-bright); }
+  58%  { opacity: 1; transform: scale(0.9); color: var(--cream); }
+  78%  { opacity: 1; transform: scale(1.1); color: var(--gold-bright); }
+  100% { opacity: 1; transform: scale(1); color: var(--cream); }
+}
+
+/* 6. Q doubles out from O as an O first */
+.intro-q-wrap {
+  position: relative;
+  display: inline-block;
+}
+.intro-letter.anim-q {
+  animation: qDoubleFromO 0.5s cubic-bezier(0.22, 1.5, 0.36, 1) forwards;
+}
+@keyframes qDoubleFromO {
+  0%   { opacity: 0; transform: translateX(-0.72em) scale(0.88); }
+  40%  { opacity: 1; transform: translateX(-0.35em) scale(1.06); }
+  75%  { opacity: 1; transform: translateX(0.06em) scale(0.96); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* Little golden stick borrowed from L2 that flies over and attaches onto Q */
+.borrowed-stick {
+  position: absolute;
+  width: 0.34em;
+  height: 0.085em;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold-bright), var(--cream));
+  box-shadow: 0 0 14px rgba(242, 201, 107, 0.85);
+  bottom: 0.14em;
+  right: 0.04em;
+  opacity: 0;
+  transform-origin: center center;
+  pointer-events: none;
+}
+
+.borrowed-stick.fly {
+  animation: stickFromLToQ 0.65s cubic-bezier(0.22, 1.38, 0.36, 1) forwards;
+}
+
+@keyframes stickFromLToQ {
+  0%   { opacity: 1; transform: translate3d(-1.78em, -0.02em, 0) rotate(0deg) scaleX(1.25); }
+  38%  { opacity: 1; transform: translate3d(-0.92em, -0.58em, 0) rotate(-35deg) scaleX(1.08); }
+  72%  { opacity: 1; transform: translate3d(0.04em, -0.04em, 0) rotate(28deg) scaleX(1.15); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(28deg) scaleX(1); }
+}
+
+/* Gentle wiggle on L2 when it lends its stick */
+.intro-letter.lend-wiggle {
+  opacity: 1;
+  animation: lendWiggle 0.38s ease forwards;
+}
+@keyframes lendWiggle {
+  0%   { transform: rotate(0deg); }
+  35%  { transform: rotate(-10deg) scaleY(1.06); }
+  70%  { transform: rotate(6deg) scaleY(0.96); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Little bounce on Q when the stick sticks on */
+.intro-letter.q-snap {
+  opacity: 1;
+  animation: qSnap 0.34s cubic-bezier(0.22, 1.6, 0.36, 1) forwards;
+}
+@keyframes qSnap {
+  0%   { transform: scale(1) rotate(0deg); }
+  45%  { transform: scale(1.14, 0.9) rotate(4deg); color: var(--gold-bright); }
+  100% { transform: scale(1) rotate(0deg); color: var(--cream); }
 }
 
 .intro-d-wrap {
   position: relative;
   display: inline-block;
-}
-
-/* Cartoon pop-in */
-.intro-word-delloq.pop-in {
-  animation: cartoonPop 0.68s cubic-bezier(0.2, 1.55, 0.32, 1) forwards;
-}
-
-@keyframes cartoonPop {
-  0%   { opacity: 0; transform: scale(0.12) rotate(-10deg) translateY(34px); }
-  52%  { opacity: 1; transform: scale(1.16) rotate(4deg) translateY(-10px); }
-  74%  { opacity: 1; transform: scale(0.94) rotate(-2deg) translateY(4px); }
-  100% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
 }
 
 /* Recoil when STUDIO bumps into DELLOQ */

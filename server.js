@@ -2,21 +2,25 @@
    DELLOQ STUDIO — PUBLIC SITE SERVER ONLY
    - Serves public website (blocks server.js, Dockerfile, .sql, dotfiles)
    - POST /api/contact -> forwards inquiry to Supabase (write-only)
+   - GET *.html -> logs anonymous page view to Supabase (fire-and-forget)
    - NO admin routes or admin pages exist on the public site.
 
    Secret Environment Variables (set ONLY in Render Dashboard, never in GitHub):
      SUPABASE_URL = your Supabase Project URL
      SUPABASE_KEY = your Supabase publishable or service key
+     ANALYTICS_SALT = (optional) random string for daily visitor hashing
    ========================================================================= */
 
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const PORT = Number(process.env.PORT) || 80;
 const ROOT = __dirname;
 const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
 const SUPABASE_KEY = process.env.SUPABASE_KEY || '';
+const ANALYTICS_SALT = process.env.ANALYTICS_SALT || SUPABASE_URL || 'delloq-analytics';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -36,6 +40,78 @@ function sendJson(res, status, data) {
     'Cache-Control': 'no-store'
   });
   res.end(JSON.stringify(data));
+}
+
+function getSupabaseHeaders() {
+  const sbHeaders = {
+    'apikey': SUPABASE_KEY,
+    'Content-Type': 'application/json',
+    'Prefer': 'return=minimal'
+  };
+  if (SUPABASE_KEY.startsWith('eyJ')) {
+    sbHeaders['Authorization'] = `Bearer ${SUPABASE_KEY}`;
+  }
+  return sbHeaders;
+}
+
+function detectDevice(ua) {
+  if (!ua) return 'desktop';
+  if (/bot|crawl|spider|slurp|mediapartners|facebookexternalhit|linkedinbot|whatsapp|preview|headless|uptime|pingdom|curl|wget|python-requests/i.test(ua)) {
+    return 'bot';
+  }
+  if (/ipad|tablet|playbook|silk/i.test(ua)) return 'tablet';
+  if (/mobi|iphone|ipod|android.*mobile|windows phone/i.test(ua)) return 'mobile';
+  return 'desktop';
+}
+
+function getClientIp(req) {
+  const forwarded = req.headers['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded.trim()) {
+    return forwarded.split(',')[0].trim();
+  }
+  return req.socket?.remoteAddress || '';
+}
+
+async function logPageView(req, pagePath) {
+  if (!SUPABASE_URL || !SUPABASE_KEY) return;
+
+  const ua = String(req.headers['user-agent'] || '').trim().slice(0, 500) || null;
+  const referrer = String(req.headers['referer'] || '').trim().slice(0, 500) || null;
+  const country = String(
+    req.headers['cf-ipcountry'] ||
+    req.headers['x-vercel-ip-country'] ||
+    req.headers['x-country-code'] ||
+    ''
+  ).trim().slice(0, 10) || null;
+  const device = detectDevice(ua || '');
+  const ip = getClientIp(req);
+  const utcDay = new Date().toISOString().slice(0, 10);
+  const visitor_hash = crypto
+    .createHash('sha256')
+    .update(`${utcDay}|${ip}|${ua || ''}|${ANALYTICS_SALT}`)
+    .digest('hex')
+    .slice(0, 32);
+
+  try {
+    const sbRes = await fetch(`${SUPABASE_URL}/rest/v1/page_views`, {
+      method: 'POST',
+      headers: getSupabaseHeaders(),
+      body: JSON.stringify({
+        path: String(pagePath || '/').slice(0, 500),
+        referrer,
+        visitor_hash,
+        device,
+        user_agent: ua,
+        country
+      })
+    });
+    if (!sbRes.ok) {
+      const errText = await sbRes.text();
+      console.error('Supabase page_view insert error:', sbRes.status, errText);
+    }
+  } catch (err) {
+    console.error('Page view log error:', err.message || err);
+  }
 }
 
 async function handleContact(req, res) {
@@ -75,11 +151,7 @@ async function handleContact(req, res) {
   try {
     const sbRes = await fetch(`${SUPABASE_URL}/rest/v1/contact_inquiries`, {
       method: 'POST',
-      headers: {
-        'apikey': SUPABASE_KEY,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
-      },
+      headers: getSupabaseHeaders(),
       body: JSON.stringify({ name, company, email, budget, service, message })
     });
 
@@ -124,6 +196,10 @@ function serveStatic(req, res) {
     const ext = path.extname(filePath).toLowerCase();
     res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
     fs.createReadStream(filePath).pipe(res);
+
+    if (req.method === 'GET' && ext === '.html') {
+      logPageView(req, cleanUrl);
+    }
   });
 }
 

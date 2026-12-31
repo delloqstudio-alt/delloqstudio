@@ -8,8 +8,8 @@ html {
 }
 
 body {
-  background: #070709;
-  color: #ffffff;
+  background: #180820;
+  color: #D9EAFD;
   overflow-x: hidden;
 }
 
@@ -23,16 +23,16 @@ body {
   pointer-events: none;
 }
 
-/* Subtle dark vignette so text stays ultra crisp over moving objects */
+/* Subtle aubergine vignette so text stays ultra crisp over moving objects */
 .bg-vignette {
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 55% at 50% 10%, rgba(168, 22, 105, 0.22), transparent 65%),
-    radial-gradient(ellipse 65% 50% at 85% 30%, rgba(255, 138, 30, 0.08), transparent 65%),
-    radial-gradient(circle at 50% 50%, transparent 45%, rgba(7, 7, 9, 0.65) 100%);
+    radial-gradient(ellipse 80% 55% at 50% 10%, rgba(44, 18, 57, 0.72), transparent 68%),
+    radial-gradient(ellipse 65% 50% at 85% 30%, rgba(255, 178, 0, 0.10), transparent 65%),
+    radial-gradient(circle at 50% 50%, transparent 42%, rgba(24, 8, 32, 0.72) 100%);
 }
 
 header,
@@ -44,53 +44,53 @@ footer {
 
 /* Typography & Gradients */
 .grad-text {
-  background: linear-gradient(95deg, #FF2E8A 0%, #FF6B52 50%, #FFB01E 100%);
+  background: linear-gradient(95deg, #D9EAFD 0%, #FFB200 60%, #FFD166 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .grad-italic {
-  background: linear-gradient(95deg, #FF3B6B 0%, #FF2E9A 52%, #C932D8 100%);
+  background: linear-gradient(95deg, #FFB200 0%, #FFD166 55%, #D9EAFD 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .grad-btn {
-  background: linear-gradient(95deg, #FF2E9A 0%, #FF8A1E 100%);
-  color: #09090B;
-  transition: transform 0.2s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+  background: #FFB200;
+  color: #1C0A26;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.2s ease;
 }
 
 .grad-btn:hover {
-  opacity: 0.94;
+  background: #FFC233;
   transform: translateY(-1px);
-  box-shadow: 0 8px 28px -8px rgba(255, 46, 154, 0.6);
+  box-shadow: 0 8px 28px -8px rgba(255, 178, 0, 0.55);
 }
 
 .grad-btn:active {
   transform: translateY(0);
 }
 
-/* Prevent faux-bold distortion on Instrument Serif (native weight 400) */
+/* Classic serif display typography */
 .font-serif {
-  font-weight: 400 !important;
   letter-spacing: -0.015em;
 }
 
-/* Hollow thin white serif outline ("That Endure.") */
+/* Hollow Ice Silver serif outline ("That Endure.") */
 .outline-serif {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.72);
+  -webkit-text-stroke: 1px rgba(217, 234, 253, 0.78);
 }
 
-/* Glass dark studio cards */
+/* Deep Aubergine glass cards with Ice Silver highlights */
 .studio-card {
   position: relative;
-  background: rgba(16, 16, 20, 0.86);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(44, 18, 57, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(217, 234, 253, 0.14);
   transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
   overflow: hidden;
 }
@@ -104,8 +104,8 @@ footer {
   transition: opacity 0.35s ease;
   background: radial-gradient(
     380px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 46, 154, 0.11),
-    rgba(255, 138, 30, 0.04) 40%,
+    rgba(217, 234, 253, 0.14),
+    rgba(255, 178, 0, 0.08) 42%,
     transparent 72%
   );
   z-index: 0;
@@ -117,9 +117,9 @@ footer {
 }
 
 .studio-card:hover {
-  border-color: rgba(255, 138, 30, 0.28);
+  border-color: rgba(255, 178, 0, 0.45);
   transform: translateY(-3px);
-  box-shadow: 0 18px 40px -24px rgba(255, 46, 154, 0.35);
+  box-shadow: 0 18px 40px -22px rgba(255, 178, 0, 0.32);
 }
 
 .studio-card:hover::before {
@@ -130,8 +130,8 @@ footer {
 .work-card {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #101014;
+  border: 1px solid rgba(217, 234, 253, 0.16);
+  background: #2C1239;
   transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -140,9 +140,9 @@ footer {
 }
 
 .work-card:hover {
-  border-color: rgba(255, 138, 30, 0.35);
+  border-color: rgba(255, 178, 0, 0.48);
   transform: translateY(-3px);
-  box-shadow: 0 22px 48px -26px rgba(255, 46, 154, 0.45);
+  box-shadow: 0 22px 48px -24px rgba(255, 178, 0, 0.36);
 }
 
 .work-card:hover img {
@@ -154,9 +154,9 @@ footer {
   font-family: 'Space Mono', monospace;
   font-size: 9.5px;
   letter-spacing: 0.04em;
-  color: #9A9AA5;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
+  color: #D9EAFD;
+  border: 1px solid rgba(217, 234, 253, 0.18);
+  background: rgba(217, 234, 253, 0.06);
   border-radius: 4px;
   padding: 3px 8px;
 }
@@ -200,7 +200,7 @@ footer {
   right: 0;
   bottom: -5px;
   height: 1px;
-  background: linear-gradient(90deg, #FF2E9A, #FF8A1E);
+  background: #FFB200;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.25s ease;
@@ -212,7 +212,7 @@ footer {
 }
 
 .nav-link.active {
-  color: #ffffff;
+  color: #D9EAFD;
 }
 
 /* Scroll reveal */
@@ -243,17 +243,17 @@ footer {
 }
 
 .timeline-step.active h4 {
-  color: #ffffff;
+  color: #D9EAFD;
 }
 
 .timeline-step.active .step-dot {
-  background: linear-gradient(135deg, #FF2E9A, #FF8A1E);
-  box-shadow: 0 0 12px rgba(255, 46, 154, 0.8);
+  background: #FFB200;
+  box-shadow: 0 0 12px rgba(255, 178, 0, 0.8);
   border-color: transparent;
 }
 
 .timeline-step.active .step-num {
-  color: #FF8A1E;
+  color: #FFB200;
 }
 
 /* Modal */
@@ -286,21 +286,21 @@ footer {
   letter-spacing: 0.06em;
   padding: 5px 12px;
   border-radius: 999px;
-  border: 1px solid #23232A;
-  color: #8D8D98;
-  background: rgba(16, 16, 20, 0.9);
+  border: 1px solid #4B2660;
+  color: #A4B9D1;
+  background: rgba(44, 18, 57, 0.9);
   transition: all 0.2s ease;
   cursor: pointer;
 }
 
 .filter-btn:hover {
-  color: #fff;
-  border-color: #464652;
+  color: #D9EAFD;
+  border-color: rgba(217, 234, 253, 0.45);
 }
 
 .filter-btn.active {
-  background: linear-gradient(95deg, #FF2E9A 0%, #FF8A1E 100%);
-  color: #070709;
+  background: #FFB200;
+  color: #1C0A26;
   border-color: transparent;
   font-weight: 700;
 }
@@ -327,24 +327,24 @@ footer {
   height: 2px;
   width: 0%;
   z-index: 60;
-  background: linear-gradient(90deg, #FF2E9A, #FF8A1E, #FFB01E);
+  background: linear-gradient(90deg, #D9EAFD, #FFB200);
 }
 
 /* Gradient hairline above footer */
 .footer-hairline {
   height: 1px;
-  background: linear-gradient(90deg, rgba(255, 46, 154, 0.45) 0%, rgba(255, 138, 30, 0.45) 50%, rgba(255, 46, 154, 0.12) 100%);
+  background: linear-gradient(90deg, rgba(255, 178, 0, 0.55) 0%, rgba(217, 234, 253, 0.45) 50%, rgba(255, 178, 0, 0.14) 100%);
 }
 
 /* Focus ring for inputs */
 .field:focus {
-  border-color: rgba(255, 138, 30, 0.65);
-  box-shadow: 0 0 0 3px rgba(255, 46, 154, 0.12);
+  border-color: rgba(255, 178, 0, 0.75);
+  box-shadow: 0 0 0 3px rgba(255, 178, 0, 0.16);
 }
 
 /* Subtle hero glow behind CTA */
 .cta-glow {
-  background: radial-gradient(ellipse 680px 320px at 50% 50%, rgba(200, 26, 118, 0.16), transparent 68%);
+  background: radial-gradient(ellipse 680px 320px at 50% 50%, rgba(255, 178, 0, 0.14), transparent 68%);
 }
 
 /* Center CTA section & headings cleanly */
@@ -366,8 +366,8 @@ footer {
 
 /* Selection & Scrollbar */
 ::selection {
-  background: #FF2E9A;
-  color: #070709;
+  background: #FFB200;
+  color: #1C0A26;
 }
 
 ::-webkit-scrollbar {
@@ -375,16 +375,16 @@ footer {
 }
 
 ::-webkit-scrollbar-track {
-  background: #070709;
+  background: #180820;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #26262f;
+  background: #4B2660;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a3a48;
+  background: #663580;
 }
 
 /* Accessibility: reduced motion */
@@ -398,180 +398,4 @@ footer {
     opacity: 1;
     transform: none;
   }
-}
-
-/* =========================================================================
-   PANORAMIC LANDSCAPE SCROLLYTELLING (Vertical Scroll + Tablet Side-Swipe)
-   ========================================================================= */
-#showcase-track {
-  position: relative;
-  height: 520vh;
-  z-index: 3;
-}
-
-#showcase-stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  width: 100%;
-  overflow: hidden;
-  background: #070709;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  touch-action: pan-y;
-  cursor: grab;
-  user-select: none;
-}
-
-#showcase-stage:active {
-  cursor: grabbing;
-}
-
-/* Full-height panoramic image strip that pans sideways */
-#pano-strip {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: max-content;
-  display: flex;
-  will-change: transform;
-}
-
-#pano-img {
-  height: 100%;
-  width: auto;
-  min-width: 185vw;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  pointer-events: none;
-  filter: saturate(1.06) contrast(1.03);
-}
-
-/* Soft drifting atmospheric mist band near mountain base */
-.pano-mist {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 60% 24% at 30% 62%, rgba(255, 232, 245, 0.14), transparent 70%),
-    radial-gradient(ellipse 55% 22% at 75% 58%, rgba(255, 190, 145, 0.13), transparent 70%);
-  mix-blend-mode: screen;
-  animation: mistDrift 18s ease-in-out infinite alternate;
-}
-
-@keyframes mistDrift {
-  from { transform: translateX(-4%) translateY(0); }
-  to { transform: translateX(4%) translateY(-1.5%); }
-}
-
-/* Seamless dark edge vignette blending landscape into #070709 site */
-.pano-vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(7, 7, 9, 0.72) 0%, rgba(7, 7, 9, 0.14) 22%, rgba(7, 7, 9, 0.08) 65%, rgba(7, 7, 9, 0.86) 100%),
-    linear-gradient(90deg, rgba(7, 7, 9, 0.48) 0%, transparent 12%, transparent 88%, rgba(7, 7, 9, 0.48) 100%);
-}
-
-/* Soft volumetric sunset glow tracking pan */
-#pano-sun {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse 46% 52% at 80% 34%, rgba(255, 152, 72, 0.16), rgba(255, 46, 154, 0.08) 45%, transparent 72%);
-  mix-blend-mode: screen;
-  will-change: transform;
-}
-
-.showcase-hud {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 5.5rem clamp(1.25rem, 4vw, 3rem) 2.5rem;
-  z-index: 4;
-}
-
-.showcase-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  max-width: 680px;
-  justify-content: flex-end;
-  pointer-events: auto;
-}
-
-.layer-pill {
-  font-family: 'Space Mono', monospace;
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(10, 10, 14, 0.48);
-  backdrop-filter: blur(10px);
-  color: rgba(255, 255, 255, 0.72);
-  transition: all 0.22s ease;
-  cursor: pointer;
-}
-
-.layer-pill:hover {
-  color: #ffffff;
-  border-color: rgba(255, 138, 30, 0.7);
-}
-
-.layer-pill.active {
-  background: linear-gradient(95deg, #FF2E9A 0%, #FF8A1E 100%);
-  color: #070709;
-  border-color: transparent;
-  font-weight: 700;
-}
-
-.showcase-progress-rail {
-  width: min(320px, 100%);
-  height: 2px;
-  background: rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.showcase-progress-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #FF2E9A, #FF8A1E, #FFB01E);
-  transition: width 0.06s linear;
-}
-
-.pano-nav-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(10, 10, 14, 0.5);
-  backdrop-filter: blur(10px);
-  color: #ffffff;
-  font-family: 'Space Mono', monospace;
-  font-size: 13px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  pointer-events: auto;
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-
-.pano-nav-btn:hover {
-  border-color: #FF8A1E;
-  background: rgba(255, 138, 30, 0.2);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pano-mist { animation: none; }
 }

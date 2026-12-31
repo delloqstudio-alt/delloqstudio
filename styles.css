@@ -299,21 +299,21 @@ footer {
   100% { opacity: 1; transform: translateX(-4px) skewX(0deg) scaleX(1); }
 }
 
-/* Small diagonal DIZZY.mp4 animation perched on top-left of the letter D */
+/* Small diagonal dizzy.mp4 animation perched on top-left of the letter D */
 .dizzy-halo {
   position: absolute;
-  left: -0.24em;
-  top: -0.46em;
-  width: 0.82em;
-  height: 0.82em;
+  left: -0.28em;
+  top: -0.52em;
+  width: 0.92em;
+  height: 0.92em;
   transform: rotate(-18deg) scale(0);
   transform-origin: bottom right;
   opacity: 0;
   pointer-events: none;
-  z-index: 5;
+  z-index: 6;
   overflow: hidden;
   border-radius: 50%;
-  mix-blend-mode: screen;
+  box-shadow: 0 0 18px rgba(242, 201, 107, 0.25);
 }
 
 .dizzy-halo.active {

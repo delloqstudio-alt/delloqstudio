@@ -285,7 +285,23 @@
         <div class="lg:col-span-6 space-y-4" id="process-list"></div>
         <div class="lg:col-span-6 reveal">
           <div class="studio-card rounded-2xl overflow-hidden">
-            <img src="assets/process-studio.jpg" alt="Delloq Studio Workspace" class="w-full h-72 sm:h-80 object-cover" style="filter: sepia(0.22) saturate(0.85);" />
+            <div class="relative w-full h-72 sm:h-80 overflow-hidden bg-gradient-to-br from-[#2C1C12] via-[#3A2416] to-[#160E09]">
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full" aria-hidden="true">
+                <defs>
+                  <linearGradient id="procGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#F2C96B" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#1A110B" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#procGlow)" />
+                <circle cx="490" cy="120" r="140" fill="none" stroke="#D4A14A" stroke-opacity="0.28" stroke-width="1" />
+                <circle cx="490" cy="120" r="88" fill="none" stroke="#F3E8D2" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="4 6" />
+                <path d="M 0 285 Q 200 180, 380 250 T 640 165" fill="none" stroke="#F2C96B" stroke-opacity="0.42" stroke-width="2" />
+                <path d="M 0 320 Q 220 230, 410 290 T 640 215" fill="none" stroke="#D4A14A" stroke-opacity="0.22" stroke-width="1" />
+              </svg>
+              <img src="assets/process-studio.jpg" alt="Delloq Studio Workspace" onerror="this.remove()"
+                class="relative z-10 w-full h-full object-cover" style="filter: sepia(0.22) saturate(0.85);" />
+            </div>
             <div class="p-6">
               <div id="process-phase-num" class="font-mono text-[10px] uppercase tracking-[0.18em] text-goldBright mb-1.5">Phase 01</div>
               <h3 id="process-phase-title" class="font-serif font-bold text-2xl text-cream mb-2">Discovery</h3>
@@ -654,9 +670,60 @@ const SERVICES = [
 ];
 
 const UPCOMING_WORK = [
-  { title: 'Lumina OS', role: 'UI/UX & Motion', year: '2026', image: 'assets/lumina-ai.jpg', summary: 'Upcoming flagship workspace concept combining editorial serif craft with warm glass minimalism.' },
-  { title: 'Aethon Desk', role: 'Full-Stack & Security', year: '2026', image: 'assets/aethon-finance.jpg', summary: 'Upcoming financial web platform backed by Supabase RLS, API validation, and clean readability.' },
-  { title: 'Verdant Bio', role: 'Brand & Digital', year: '2026', image: 'assets/verdant-health.jpg', summary: 'Upcoming brand system and web flagship built around accessible typography and scalable layout tokens.' }
+  {
+    title: 'Lumina OS',
+    role: 'UI/UX & Motion',
+    year: '2026',
+    image: 'assets/lumina-ai.jpg',
+    summary: 'Upcoming flagship workspace concept combining editorial serif craft with warm glass minimalism.',
+    fallbackSvg: `<svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full" aria-hidden="true">
+      <defs>
+        <radialGradient id="lumG" cx="65%" cy="40%" r="65%"><stop offset="0%" stop-color="#F2C96B" stop-opacity="0.4"/><stop offset="55%" stop-color="#5B391E" stop-opacity="0.3"/><stop offset="100%" stop-color="#180F09"/></radialGradient>
+      </defs>
+      <rect width="600" height="450" fill="url(#lumG)"/>
+      <path d="M-20 310 C 120 220, 220 290, 340 190 C 440 110, 520 170, 620 90" fill="none" stroke="#F2C96B" stroke-opacity="0.72" stroke-width="2.5"/>
+      <path d="M-20 350 C 130 250, 240 315, 360 220 C 460 140, 535 205, 620 130" fill="none" stroke="#F3E8D2" stroke-opacity="0.38" stroke-width="1.2"/>
+      <circle cx="340" cy="190" r="5" fill="#F2C96B"/>
+      <circle cx="340" cy="190" r="18" fill="none" stroke="#F2C96B" stroke-opacity="0.35" stroke-width="1"/>
+      <text x="28" y="420" fill="rgba(243,232,210,0.45)" font-family="Space Mono, monospace" font-size="11" letter-spacing="3">01 · WORKSPACE CONCEPT</text>
+    </svg>`
+  },
+  {
+    title: 'Aethon Desk',
+    role: 'Full-Stack & Security',
+    year: '2026',
+    image: 'assets/aethon-finance.jpg',
+    summary: 'Upcoming financial web platform backed by Supabase RLS, API validation, and clean readability.',
+    fallbackSvg: `<svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="aetG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2D1D12"/><stop offset="50%" stop-color="#1E130B"/><stop offset="100%" stop-color="#3F2816"/></linearGradient>
+      </defs>
+      <rect width="600" height="450" fill="url(#aetG)"/>
+      <polygon points="300,65 395,380 205,380" fill="rgba(212,161,74,0.12)" stroke="#D4A14A" stroke-opacity="0.65" stroke-width="1.4"/>
+      <polygon points="300,115 355,380 245,380" fill="rgba(243,232,210,0.06)" stroke="#F3E8D2" stroke-opacity="0.32" stroke-width="1"/>
+      <line x1="300" y1="65" x2="300" y2="380" stroke="#F2C96B" stroke-opacity="0.55" stroke-width="1.2"/>
+      <line x1="120" y1="320" x2="480" y2="320" stroke="#D4A14A" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6"/>
+      <text x="28" y="420" fill="rgba(243,232,210,0.45)" font-family="Space Mono, monospace" font-size="11" letter-spacing="3">02 · FINTECH ARCHITECTURE</text>
+    </svg>`
+  },
+  {
+    title: 'Verdant Bio',
+    role: 'Brand & Digital',
+    year: '2026',
+    image: 'assets/verdant-health.jpg',
+    summary: 'Upcoming brand system and web flagship built around accessible typography and scalable layout tokens.',
+    fallbackSvg: `<svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="verG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#3A2617"/><stop offset="100%" stop-color="#140D08"/></linearGradient>
+      </defs>
+      <rect width="600" height="450" fill="url(#verG)"/>
+      <path d="M0 290 Q 150 185, 310 250 T 600 200 L 600 450 L 0 450 Z" fill="rgba(212,161,74,0.12)"/>
+      <path d="M0 335 Q 190 255, 360 310 T 600 265 L 600 450 L 0 450 Z" fill="rgba(44,28,18,0.85)" stroke="#D4A14A" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="445" cy="128" r="46" fill="none" stroke="#F2C96B" stroke-opacity="0.52" stroke-width="1.4"/>
+      <circle cx="445" cy="128" r="24" fill="rgba(242,201,107,0.14)"/>
+      <text x="28" y="420" fill="rgba(243,232,210,0.45)" font-family="Space Mono, monospace" font-size="11" letter-spacing="3">03 · BRAND SYSTEM</text>
+    </svg>`
+  }
 ];
 
 const PROCESS_STEPS = [
@@ -687,9 +754,10 @@ UPCOMING_WORK.forEach((w) => {
   const card = document.createElement('article');
   card.className = 'work-card rounded-2xl cursor-pointer reveal group';
   card.innerHTML = `
-    <div class="relative aspect-[4/3] overflow-hidden border-b border-gold/15">
-      <img src="${w.image}" alt="${w.title}" class="w-full h-full object-cover" />
-      <span class="absolute top-3 left-3 font-mono text-[9px] uppercase tracking-[0.14em] bg-goldBright text-espresso font-bold px-2.5 py-1 rounded-full">Upcoming</span>
+    <div class="relative aspect-[4/3] overflow-hidden border-b border-gold/15 bg-espresso">
+      ${w.fallbackSvg}
+      <img src="${w.image}" alt="${w.title}" onerror="this.remove()" class="relative z-[1] w-full h-full object-cover" />
+      <span class="absolute top-3 left-3 z-[2] font-mono text-[9px] uppercase tracking-[0.14em] bg-goldBright text-espresso font-bold px-2.5 py-1 rounded-full">Upcoming</span>
     </div>
     <div class="p-6">
       <div class="flex items-baseline justify-between gap-2 mb-2">
@@ -702,7 +770,10 @@ UPCOMING_WORK.forEach((w) => {
   `;
   card.addEventListener('click', () => {
     openModal(`UPCOMING · ${w.year}`, `
-      <img src="${w.image}" alt="${w.title}" class="w-full h-56 object-cover rounded-xl border border-gold/20 mb-5" />
+      <div class="relative w-full h-56 overflow-hidden rounded-xl border border-gold/20 mb-5 bg-espresso">
+        ${w.fallbackSvg}
+        <img src="${w.image}" alt="${w.title}" onerror="this.remove()" class="relative z-[1] w-full h-full object-cover" />
+      </div>
       <h3 class="font-serif font-bold text-3xl text-cream mb-2">${w.title}</h3>
       <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-goldBright mb-4">${w.role}</p>
       <p class="text-creamMuted text-sm leading-relaxed mb-6">${w.summary}</p>

@@ -91,11 +91,7 @@
       <div id="intro-delloq" class="intro-word-delloq" aria-label="DELLOQ">
         <span id="il-d" class="intro-letter intro-d-wrap">D
           <span id="dizzy-halo" class="dizzy-halo" aria-hidden="true">
-            <span class="dizzy-ring"></span>
-            <span class="dizzy-ring inner"></span>
-            <span class="dizzy-star">✦</span>
-            <span class="dizzy-star s2">★</span>
-            <span class="dizzy-star s3">✦</span>
+            <video id="dizzy-video" class="dizzy-video" src="assets/dizzy.mp4" muted loop playsinline preload="auto"></video>
           </span>
         </span>
         <span id="il-e" class="intro-letter">E</span>
@@ -502,6 +498,7 @@ const introStage = document.getElementById('intro-stage');
 const introDelloq = document.getElementById('intro-delloq');
 const introStudio = document.getElementById('intro-studio');
 const dizzyHalo = document.getElementById('dizzy-halo');
+const dizzyVideo = document.getElementById('dizzy-video');
 const ilD = document.getElementById('il-d');
 const ilE = document.getElementById('il-e');
 const ilL1 = document.getElementById('il-l1');
@@ -567,6 +564,7 @@ function playIntro() {
   introDelloq.classList.remove('bumped');
   introStudio.classList.remove('dash-bump');
   dizzyHalo.classList.remove('active');
+  if (dizzyVideo) { dizzyVideo.pause(); dizzyVideo.currentTime = 0; }
   ilD.classList.remove('anim-d');
   ilE.classList.remove('anim-e');
   ilL1.classList.remove('anim-l1');
@@ -619,14 +617,19 @@ function playIntro() {
     introDelloq.classList.add('bumped');
   }, 3480));
 
-  // Beat 9: Dizzy stars + circle spin on top of D
+  // Beat 9: Small diagonal DIZZY.mp4 plays on top-left of D
   introTimers.push(setTimeout(() => {
     dizzyHalo.classList.add('active');
+    if (dizzyVideo) {
+      dizzyVideo.currentTime = 0;
+      dizzyVideo.play().catch(() => {});
+    }
   }, 3620));
 
   // Beat 10: Glide smoothly up to the top-left navbar brand spot
   introTimers.push(setTimeout(() => {
     dizzyHalo.classList.remove('active');
+    if (dizzyVideo) dizzyVideo.pause();
     flyToTopLeft();
   }, 5050));
 }

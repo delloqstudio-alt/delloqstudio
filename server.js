@@ -62,6 +62,7 @@ const MIME = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
+  '.mp4': 'video/mp4',
   '.json': 'application/json; charset=utf-8'
 };
 

@@ -91,7 +91,14 @@
       <div id="intro-delloq" class="intro-word-delloq" aria-label="DELLOQ">
         <span id="il-d" class="intro-letter intro-d-wrap">D
           <span id="dizzy-halo" class="dizzy-halo" aria-hidden="true">
-            <video id="dizzy-video" class="dizzy-video" src="dizzy.mp4" muted loop playsinline preload="auto"></video>
+            <span class="dizzy-svg-fallback">
+              <span class="dizzy-ring"></span>
+              <span class="dizzy-ring inner"></span>
+              <span class="dizzy-star">✦</span>
+              <span class="dizzy-star s2">★</span>
+              <span class="dizzy-star s3">✦</span>
+            </span>
+            <video id="dizzy-video" class="dizzy-video" src="dizzy.mp4" autoplay muted loop playsinline preload="auto"></video>
           </span>
         </span>
         <span id="il-e" class="intro-letter">E</span>
@@ -499,6 +506,10 @@ const introDelloq = document.getElementById('intro-delloq');
 const introStudio = document.getElementById('intro-studio');
 const dizzyHalo = document.getElementById('dizzy-halo');
 const dizzyVideo = document.getElementById('dizzy-video');
+if (dizzyVideo) {
+  dizzyVideo.addEventListener('playing', () => dizzyHalo.classList.add('has-video'));
+  dizzyVideo.addEventListener('error', () => dizzyHalo.classList.remove('has-video'));
+}
 const ilD = document.getElementById('il-d');
 const ilE = document.getElementById('il-e');
 const ilL1 = document.getElementById('il-l1');

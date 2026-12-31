@@ -3,12 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>DELLOQ® — Digital Architecture Crafted to Endure</title>
-<meta name="description" content="Delloq Studio — Digital design and engineering studio building upcoming flagship platforms, design systems, and kinetic web experiences." />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232C1239'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D9EAFD'/%3E%3Cstop offset='100%25' stop-color='%23FFB200'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='38' fill='url(%23g)'%3ED%3C/text%3E%3C/svg%3E" />
+<title>Delloq Studio — We Build Interfaces That Endure</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F140D'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F3E8D2'/%3E%3Cstop offset='100%25' stop-color='%23D4A14A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='38' fill='url(%23g)'%3ED%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -20,13 +19,13 @@
           mono: ['"Space Mono"', 'monospace'],
         },
         colors: {
-          aubergine: '#2C1239',
-          aubergineDeep: '#1D0B27',
-          silver: '#D9EAFD',
-          silverMuted: '#A4BBD4',
-          marigold: '#FFB200',
-          marigoldSoft: '#FFD166',
-          inkDark: '#1A0823',
+          cream: '#F3E8D2',
+          creamMuted: '#BFA98A',
+          creamFaint: '#8C7558',
+          gold: '#D4A14A',
+          goldBright: '#F2C96B',
+          espresso: '#1A110B',
+          umber: '#2C1C12',
         }
       }
     }
@@ -38,271 +37,252 @@
 
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Live Metallic Ice Silver Starfield Canvas -->
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="bg-vignette" aria-hidden="true"></div>
+  <!-- STATIC BROKEN BROWN-GOLDEN GLASS TEXTURE (NO MOVING PARTICLES) -->
+  <svg class="bg-cracks" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#D4A14A" stroke-linecap="round">
+      <path d="M 1080 0 L 990 140 L 1030 230 L 920 340 L 950 470 L 820 560" stroke-width="0.9" stroke-opacity="0.45" />
+      <path d="M 1030 230 L 1160 280 L 1280 240 L 1440 310" stroke-width="0.6" stroke-opacity="0.32" />
+      <path d="M 920 340 L 790 310 L 680 390" stroke-width="0.5" stroke-opacity="0.24" />
+      <path d="M 260 900 L 340 760 L 290 660 L 410 580 L 360 470" stroke-width="0.8" stroke-opacity="0.38" />
+      <path d="M 340 760 L 490 790 L 580 860" stroke-width="0.5" stroke-opacity="0.25" />
+      <path d="M 140 120 L 240 190 L 210 290" stroke-width="0.5" stroke-opacity="0.22" />
+      <path d="M 1240 620 L 1340 720 L 1290 830" stroke-width="0.6" stroke-opacity="0.28" />
+    </g>
+  </svg>
 
   <!-- =====================================================================
-       FLOATING PILL NAVIGATION BAR (Top Center)
+       PLAYFUL BROKEN BROWN-GOLDEN INTRO
+       1. Cracked brown-gold screen
+       2. DELLOQ cartoon pops out
+       3. STUDIO dashes from right -> left & bumps into DELLOQ
+       4. Dizzy stars + circle spin on top of D
+       5. Glides smoothly up to top-left navbar brand spot
        ===================================================================== -->
-  <header class="fixed top-4 md:top-5 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
-    <nav aria-label="Primary" class="floating-pill pointer-events-auto rounded-full pl-3.5 pr-2 py-2 flex items-center gap-5 sm:gap-8">
-      <button id="menu-open-btn" type="button" aria-label="Open menu" aria-expanded="false"
-        class="font-mono text-[10px] sm:text-[10.5px] uppercase tracking-[0.18em] text-silver hover:text-marigold transition-colors px-2 py-1">
-        [MENU]
-      </button>
+  <div id="intro-overlay" role="presentation">
+    <svg id="intro-cracks" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="crackGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F2C96B" stop-opacity="0.95" />
+          <stop offset="50%" stop-color="#D4A14A" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#8C5E26" stop-opacity="0.2" />
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#crackGold)" stroke-linecap="round">
+        <!-- Radiating cracks from center impact -->
+        <path d="M 720 450 L 610 320 L 560 190 L 430 60 L 380 0" stroke-width="1.8" />
+        <path d="M 610 320 L 470 300 L 320 350 L 110 290 L 0 320" stroke-width="1.1" />
+        <path d="M 720 450 L 840 330 L 960 280 L 1090 120 L 1220 0" stroke-width="1.9" />
+        <path d="M 840 330 L 1010 370 L 1180 340 L 1440 420" stroke-width="1.0" />
+        <path d="M 720 450 L 640 590 L 510 670 L 390 780 L 290 900" stroke-width="1.6" />
+        <path d="M 640 590 L 760 660 L 810 790 L 920 900" stroke-width="1.0" />
+        <path d="M 720 450 L 870 530 L 1040 560 L 1240 690 L 1440 760" stroke-width="1.4" />
+        <path d="M 720 450 L 540 480 L 360 540 L 180 610 L 0 680" stroke-width="1.2" />
+        <path d="M 720 450 L 735 280 L 790 130 L 760 0" stroke-width="0.9" />
+        <path d="M 960 280 L 1080 210 L 1300 180" stroke-width="0.7" />
+        <path d="M 510 670 L 330 700 L 160 820" stroke-width="0.8" />
+        <!-- Subtle shard highlights -->
+        <polygon points="720,450 610,320 735,280" fill="rgba(212,161,74,0.06)" stroke="none" />
+        <polygon points="720,450 840,330 870,530" fill="rgba(243,232,210,0.04)" stroke="none" />
+        <polygon points="720,450 640,590 540,480" fill="rgba(140,88,38,0.08)" stroke="none" />
+      </g>
+    </svg>
 
-      <a href="#arrival" class="font-serif font-semibold text-base sm:text-lg tracking-[0.14em] text-silver hover:text-white transition-colors">
-        DELLOQ
-      </a>
-
-      <a href="#contact" class="pill-btn-marigold font-mono text-[10px] sm:text-[10.5px] uppercase tracking-[0.12em] px-4 py-2 rounded-full">
-        [CONTACT US]
-      </a>
-    </nav>
-  </header>
-
-  <!-- FULLSCREEN MENU OVERLAY -->
-  <div id="menu-overlay" class="fixed inset-0 z-[60] flex flex-col justify-between p-6 sm:p-10 md:p-14" aria-hidden="true">
-    <div class="flex items-center justify-between">
-      <span class="font-serif font-semibold text-xl tracking-[0.14em] text-silver">DELLOQ<sup class="text-marigold text-xs ml-0.5">®</sup></span>
-      <button id="menu-close-btn" type="button" aria-label="Close menu"
-        class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver border border-silver/30 hover:border-marigold hover:text-marigold px-4 py-2 rounded-full transition-colors">
-        [CLOSE]
-      </button>
+    <div id="intro-stage">
+      <div id="intro-delloq" class="intro-word-delloq">
+        <span class="intro-d-wrap">D
+          <span id="dizzy-halo" class="dizzy-halo" aria-hidden="true">
+            <span class="dizzy-ring"></span>
+            <span class="dizzy-ring inner"></span>
+            <span class="dizzy-star">✦</span>
+            <span class="dizzy-star s2">★</span>
+            <span class="dizzy-star s3">✦</span>
+          </span>
+        </span>ELLOQ
+      </div>
+      <div id="intro-studio" class="intro-word-studio">STUDIO</div>
     </div>
 
-    <div class="max-w-4xl space-y-3 sm:space-y-4 my-auto py-8">
-      <a href="#arrival" class="menu-link font-serif text-4xl sm:text-6xl leading-none">
-        <span class="font-mono text-xs text-marigold">01</span> The Arrival
-      </a><br />
-      <a href="#voice" class="menu-link font-serif text-4xl sm:text-6xl leading-none">
-        <span class="font-mono text-xs text-marigold">02</span> The Voice
-      </a><br />
-      <a href="#proof" class="menu-link font-serif text-4xl sm:text-6xl leading-none">
-        <span class="font-mono text-xs text-marigold">03</span> The Proof
-      </a><br />
-      <a href="#motion" class="menu-link font-serif text-4xl sm:text-6xl leading-none">
-        <span class="font-mono text-xs text-marigold">04</span> The Motion
-      </a><br />
-      <a href="#engine" class="menu-link font-serif text-4xl sm:text-6xl leading-none">
-        <span class="font-mono text-xs text-marigold">05</span> The Engine
-      </a><br />
-      <a href="#contact" class="menu-link font-serif text-4xl sm:text-6xl leading-none">
-        <span class="font-mono text-xs text-marigold">06</span> Start a Project
-      </a>
-    </div>
-
-    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-silver/15 pt-5 text-xs font-mono text-silverMuted">
-      <span>delloqstudio@gmail.com</span>
-      <span>7306945684 · London | Remote</span>
-    </div>
+    <button id="intro-skip" type="button">Skip →</button>
   </div>
 
-  <main>
-    <!-- ===================================================================
-         PAGE 1: THE ARRIVAL (HERO SECTION)
-         =================================================================== -->
-    <section id="arrival" class="relative min-h-[100svh] flex flex-col items-center justify-center px-6 md:px-10 pt-24 pb-28 overflow-hidden">
-      <!-- Atmospheric Marigold + Ice Silver Rim Light & Silhouette -->
-      <div class="hero-rim-light" aria-hidden="true"></div>
-      <div class="hero-silhouette" aria-hidden="true"></div>
+  <!-- HEADER (Target resting spot for Delloq Studio in top-left) -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 glass-nav">
+    <div class="w-full px-4 md:px-7 h-16 flex items-center justify-between">
+      <a id="nav-brand" href="#top" class="flex items-center gap-2 transition-opacity duration-500" style="opacity:0;" aria-label="Delloq Studio Home">
+        <span class="font-serif font-bold text-xl tracking-tight text-cream">Delloq</span>
+        <span class="font-mono text-[9.5px] uppercase tracking-[0.2em] text-goldBright">Studio</span>
+      </a>
 
-      <!-- Center Monumental DELLOQ Wordmark with Alternating Vertical Drop + Z-Shake -->
-      <div class="relative z-10 flex flex-col items-center text-center w-full max-w-6xl mx-auto">
-        <div class="font-mono text-[10px] uppercase tracking-[0.26em] text-marigold mb-6 opacity-90">
-          Upcoming Cohort · Q4 2026
-        </div>
+      <nav class="hidden md:flex items-center gap-9 text-[10px] font-mono uppercase tracking-[0.16em] text-creamMuted">
+        <a href="#services" class="nav-link hover:text-cream">Services</a>
+        <a href="#work" class="nav-link hover:text-cream">Work</a>
+        <a href="#process" class="nav-link hover:text-cream">Process</a>
+        <a href="#contact" class="nav-link hover:text-cream">Contact</a>
+      </nav>
 
-        <h1 id="hero-wordmark" class="delloq-hero-wordmark" aria-label="DELLOQ">
-          <span class="hero-letter" data-dir="top" style="--delay:0.05s">D</span>
-          <span class="hero-letter" data-dir="bottom" style="--delay:0.14s">E</span>
-          <span class="hero-letter" data-dir="top" style="--delay:0.23s">L</span>
-          <span class="hero-letter" data-dir="bottom" style="--delay:0.32s">L</span>
-          <span class="hero-letter" data-dir="top" style="--delay:0.41s">O</span>
-          <span class="hero-letter hero-letter-q" data-dir="bottom" style="--delay:0.5s">Q<span class="q-glint" aria-hidden="true"></span></span>
-        </h1>
-
-        <!-- Split Tagline stretched horizontally beneath the logo -->
-        <div class="w-full max-w-2xl flex items-center justify-between gap-4 sm:gap-6 mt-7 sm:mt-9 font-sans text-[10.5px] sm:text-xs uppercase tracking-[0.28em] text-silver/90">
-          <span class="shrink-0">Digital Architecture</span>
-          <span class="tagline-rule" aria-hidden="true"></span>
-          <span class="shrink-0">Crafted to Endure</span>
-        </div>
-
-        <p class="mt-6 text-xs sm:text-sm text-silverMuted max-w-md leading-relaxed">
-          A digital design &amp; engineering studio building upcoming flagship web platforms, expressive brand systems, and kinetic interfaces.
-        </p>
-      </div>
-
-      <!-- Bottom-left: Featured Upcoming Project Preview Card + Sound Toggle -->
-      <div class="absolute bottom-6 left-5 sm:left-8 z-20 flex flex-col items-start gap-3">
-        <a href="#proof" class="hidden sm:flex items-center gap-3.5 glass-aubergine rounded-xl p-2.5 pr-4 max-w-[265px] group">
-          <img src="assets/lumina-ai.jpg" alt="Upcoming concept Lumina Interface" class="w-12 h-12 rounded-lg object-cover border border-silver/20 shrink-0" />
-          <div class="min-w-0">
-            <span class="badge-marigold !text-[8px] !py-0.5 !px-2 mb-1">Upcoming</span>
-            <div class="font-serif text-base text-silver leading-tight truncate group-hover:text-marigold transition-colors">Lumina OS Concept</div>
-            <div class="font-sans text-[10px] text-silverMuted truncate">Flagship Preview · 2026</div>
-          </div>
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex gold-btn text-[10px] font-mono uppercase tracking-[0.1em] px-4 py-2 rounded-full">
+          Start a Project
         </a>
 
-        <button id="sound-toggle" type="button" aria-pressed="false"
-          class="font-mono text-[10px] uppercase tracking-[0.16em] text-silver/80 hover:text-marigold transition-colors inline-flex items-center gap-2 px-1 py-0.5">
-          <span id="sound-dot" class="w-1.5 h-1.5 rounded-full bg-silver/50"></span>
-          <span id="sound-label">[SOUND OFF]</span>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false"
+          class="md:hidden w-9 h-9 rounded-full border border-gold/30 bg-umber/70 flex flex-col items-center justify-center gap-1.5">
+          <span class="w-4 h-0.5 bg-cream"></span>
+          <span class="w-4 h-0.5 bg-cream"></span>
         </button>
       </div>
+    </div>
 
-      <!-- Bottom-right: Tiny Metallic 3D Cube guiding scroll -->
-      <a href="#voice" aria-label="Scroll to Manifesto" class="absolute bottom-6 right-5 sm:right-8 z-20 flex flex-col items-center gap-2 group">
-        <div class="cube-scene">
-          <div class="cube-3d cube-sm">
-            <div class="cube-face cube-front gold-accent"></div>
-            <div class="cube-face cube-back"></div>
-            <div class="cube-face cube-right"></div>
-            <div class="cube-face cube-left gold-accent"></div>
-            <div class="cube-face cube-top"></div>
-            <div class="cube-face cube-bottom"></div>
-          </div>
-        </div>
-        <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-silver/70 group-hover:text-marigold transition-colors">Scroll ↓</span>
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-gold/20 bg-espresso/95 backdrop-blur-xl px-6 py-5 space-y-4">
+      <div class="flex flex-col space-y-3 text-xs font-mono uppercase tracking-[0.14em] text-creamMuted">
+        <a href="#services" class="mobile-nav-link hover:text-cream py-1">Services</a>
+        <a href="#work" class="mobile-nav-link hover:text-cream py-1">Work</a>
+        <a href="#process" class="mobile-nav-link hover:text-cream py-1">Process</a>
+        <a href="#contact" class="mobile-nav-link hover:text-cream py-1">Contact</a>
+      </div>
+      <a href="#contact" class="mobile-nav-link gold-btn inline-block text-[11px] font-mono uppercase tracking-wider px-5 py-2.5 rounded-full">
+        Start a Project
       </a>
-    </section>
+    </div>
+  </header>
 
-    <!-- ===================================================================
-         PAGE 2: THE VOICE (MANIFESTO SECTION)
-         =================================================================== -->
-    <section id="voice" class="relative min-h-[96svh] flex items-center justify-center px-6 md:px-10 py-28 overflow-hidden">
-      <div class="relative max-w-5xl mx-auto text-center">
-        <!-- Layered Rotating Metallic Cube behind Manifesto -->
-        <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-45" aria-hidden="true">
-          <div class="cube-scene">
-            <div class="cube-3d cube-lg">
-              <div class="cube-face cube-front gold-accent"></div>
-              <div class="cube-face cube-back"></div>
-              <div class="cube-face cube-right"></div>
-              <div class="cube-face cube-left gold-accent"></div>
-              <div class="cube-face cube-top"></div>
-              <div class="cube-face cube-bottom"></div>
-            </div>
-          </div>
+  <main>
+    <!-- HERO: Minimal glassmorphism + ink flowing from top-right corner -> bottom-left -->
+    <section id="top" class="relative min-h-[100svh] flex flex-col items-center justify-center pt-28 pb-16 px-6 md:px-10 text-center overflow-hidden">
+      <!-- Organic ink-stream SVG pouring from top-right corner to bottom-left -->
+      <svg class="ink-flow-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="inkGoldFlow" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#F2C96B" stop-opacity="0.72" />
+            <stop offset="40%" stop-color="#D4A14A" stop-opacity="0.45" />
+            <stop offset="78%" stop-color="#6B4423" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#2C1C12" stop-opacity="0.06" />
+          </linearGradient>
+          <linearGradient id="inkSecondary" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#F3E8D2" stop-opacity="0.34" />
+            <stop offset="55%" stop-color="#D4A14A" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#1A110B" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <!-- Primary ink ribbon pouring diagonally from top-right corner to bottom-left -->
+        <path class="ink-stream-path"
+          d="M 1490 -30 C 1330 110, 1210 85, 1080 215 C 945 350, 860 390, 725 465 C 580 545, 450 560, 290 700 C 170 805, 65 865, -40 940"
+          fill="none" stroke="url(#inkGoldFlow)" stroke-width="5.5" stroke-linecap="round" />
+        <!-- Secondary fine ink filament swirling around main stream -->
+        <path class="ink-stream-path delay-2"
+          d="M 1460 35 C 1295 160, 1185 170, 1045 270 C 905 370, 815 445, 675 505 C 530 568, 395 625, 250 755 C 145 848, 45 895, -35 955"
+          fill="none" stroke="url(#inkSecondary)" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+
+      <div class="relative z-10 max-w-5xl mx-auto w-full">
+        <div class="hero-sub-reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold/25 bg-umber/55 backdrop-blur-md text-[10px] font-mono tracking-wider text-creamMuted mb-8">
+          <span class="w-1.5 h-1.5 rounded-full bg-goldBright"></span>
+          Available for projects — Q4 2026
         </div>
 
-        <div class="reveal relative z-10">
-          <div class="font-mono text-[10px] uppercase tracking-[0.26em] text-marigold mb-8">02 · The Voice</div>
+        <h1 class="font-serif font-semibold text-5xl sm:text-6xl md:text-[78px] leading-[1.06] tracking-tight text-cream">
+          <span class="write-line l1">The <span class="italic grad-italic">interface</span> you need</span>
+        </h1>
+        <h1 class="font-serif font-semibold text-5xl sm:text-6xl md:text-[78px] leading-[1.06] tracking-tight text-cream mt-1">
+          <span class="write-line l2">is the <span class="italic grad-italic">interface</span> we build.</span>
+        </h1>
 
-          <h2 class="font-serif font-semibold text-4xl sm:text-6xl md:text-[74px] leading-[1.06] tracking-tight text-silver">
-            We engineer interfaces<br />
-            with quiet <span class="italic text-marigold-glow">intent</span><br />
-            built to <span class="italic text-marigold-glow">endure</span>.
-          </h2>
-
-          <p class="mt-10 max-w-xl mx-auto font-sans text-sm sm:text-base text-silverMuted leading-relaxed">
-            Every release from Delloq Studio pairs nostalgic editorial typography with disciplined modern architecture—Supabase backends, hardened APIs, and motion tuned to human attention.
-          </p>
-
-          <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-5 max-w-3xl mx-auto text-left">
-            <div class="glass-aubergine rounded-xl p-5">
-              <div class="font-serif text-3xl text-marigold">2026</div>
-              <div class="font-mono text-[9.5px] uppercase tracking-[0.12em] text-silverMuted mt-1">Upcoming Cohort</div>
-            </div>
-            <div class="glass-aubergine rounded-xl p-5">
-              <div class="font-serif text-3xl text-silver">&lt; 24h</div>
-              <div class="font-mono text-[9.5px] uppercase tracking-[0.12em] text-silverMuted mt-1">Response Time</div>
-            </div>
-            <div class="glass-aubergine rounded-xl p-5">
-              <div class="font-serif text-3xl text-silver">4</div>
-              <div class="font-mono text-[9.5px] uppercase tracking-[0.12em] text-silverMuted mt-1">Core Disciplines</div>
-            </div>
-            <div class="glass-aubergine rounded-xl p-5">
-              <div class="font-serif text-3xl text-marigold">RLS</div>
-              <div class="font-mono text-[9.5px] uppercase tracking-[0.12em] text-silverMuted mt-1">Secured Backend</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         PAGE 3: THE PROOF (PORTFOLIO SHOWCASE — UPCOMING RELEASES)
-         =================================================================== -->
-    <section id="proof" class="relative px-6 md:px-10 py-28 max-w-6xl mx-auto">
-      <div class="reveal flex flex-wrap items-end justify-between gap-6 mb-14">
-        <div>
-          <div class="font-mono text-[10px] uppercase tracking-[0.26em] text-marigold mb-3">03 · The Proof</div>
-          <h2 class="font-serif font-semibold text-4xl sm:text-5xl md:text-6xl leading-[1.06] text-silver">
-            Upcoming Showcase
-          </h2>
-        </div>
-        <p class="font-sans text-xs sm:text-sm text-silverMuted max-w-sm leading-relaxed">
-          Editorial previews of our upcoming 2026 studio releases and internal concepts currently in production.
+        <p class="hero-sub-reveal text-creamMuted text-sm sm:text-[15px] leading-relaxed max-w-lg mx-auto mt-7">
+          We are a digital design studio partnering with ambitious companies to engineer precise interfaces, timeless visual identity, and scalable applications.
         </p>
-      </div>
 
-      <div id="proof-grid" class="grid md:grid-cols-3 gap-6"></div>
-    </section>
+        <div class="hero-sub-reveal cta-delay flex flex-wrap items-center justify-center gap-3 mt-9">
+          <a href="#work" class="gold-btn text-[10.5px] font-mono uppercase tracking-[0.1em] px-6 py-3 rounded-full">
+            View Selected Work
+          </a>
+          <a href="#contact" class="glass-btn text-[10.5px] font-mono uppercase tracking-[0.1em] px-6 py-3 rounded-full">
+            Get in Touch
+          </a>
+        </div>
 
-    <!-- ===================================================================
-         PAGE 4: THE MOTION (KINETIC SERVICES MARQUEE)
-         =================================================================== -->
-    <section id="motion" class="relative py-28 overflow-hidden">
-      <div class="relative z-10 px-6 md:px-10 max-w-6xl mx-auto mb-10 flex items-center justify-between gap-4">
-        <div class="font-mono text-[10px] uppercase tracking-[0.26em] text-marigold">04 · The Motion</div>
-        <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-silverMuted">Hover to pause</div>
-      </div>
-
-      <div class="kinetic-band py-16 md:py-24">
-        <!-- Full-bleed moody aubergine visual behind kinetic typography -->
-        <img src="assets/noctis-studio.jpg" alt="" aria-hidden="true"
-          class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity pointer-events-none" />
-        <div class="absolute inset-0 bg-gradient-to-b from-aubergineDeep via-aubergine/70 to-aubergineDeep pointer-events-none" aria-hidden="true"></div>
-
-        <div class="relative z-10 space-y-6">
-          <div class="kinetic-track font-serif italic font-semibold text-5xl sm:text-7xl md:text-8xl text-silver whitespace-nowrap">
-            <span class="flex items-center">Web Development<span class="kinetic-dot"></span>UI/UX Design<span class="kinetic-dot"></span>Brand Identity<span class="kinetic-dot"></span>Motion &amp; Interaction<span class="kinetic-dot"></span></span>
-            <span class="flex items-center" aria-hidden="true">Web Development<span class="kinetic-dot"></span>UI/UX Design<span class="kinetic-dot"></span>Brand Identity<span class="kinetic-dot"></span>Motion &amp; Interaction<span class="kinetic-dot"></span></span>
-          </div>
-          <div class="kinetic-track reverse font-serif text-4xl sm:text-6xl md:text-7xl text-silver/70 whitespace-nowrap">
-            <span class="flex items-center">Supabase Architecture<span class="kinetic-dot"></span>Design Systems<span class="kinetic-dot"></span>Full-Stack Security<span class="kinetic-dot"></span>Editorial Interfaces<span class="kinetic-dot"></span></span>
-            <span class="flex items-center" aria-hidden="true">Supabase Architecture<span class="kinetic-dot"></span>Design Systems<span class="kinetic-dot"></span>Full-Stack Security<span class="kinetic-dot"></span>Editorial Interfaces<span class="kinetic-dot"></span></span>
-          </div>
+        <div class="hero-sub-reveal cta-delay mt-16 flex flex-col items-center gap-2">
+          <span class="font-mono text-[9.5px] uppercase tracking-[0.28em] text-creamFaint">Scroll</span>
+          <span class="w-px h-10 bg-gradient-to-b from-gold/60 to-transparent"></span>
         </div>
       </div>
+
+      <!-- Subtle replay intro trigger -->
+      <button id="replay-intro-btn" type="button"
+        class="absolute bottom-5 right-5 z-20 glass-btn text-[9.5px] font-mono uppercase tracking-[0.14em] px-3 py-1.5 rounded-full text-creamMuted">
+        Replay Intro
+      </button>
     </section>
 
-    <!-- ===================================================================
-         PAGE 5: THE ENGINE (INTERACTIVE SYSTEMS / UPCOMING PRODUCTS)
-         =================================================================== -->
-    <section id="engine" class="relative px-6 md:px-10 py-28 max-w-6xl mx-auto">
+    <!-- MARQUEE -->
+    <div class="marquee-wrap border-y border-gold/15 bg-umber/35 backdrop-blur-sm py-4 overflow-hidden">
+      <div class="marquee-track font-mono text-[10.5px] uppercase tracking-[0.22em] text-creamMuted">
+        <div class="flex items-center gap-10 pr-10">
+          <span class="flex items-center gap-2.5"><span class="text-goldBright">//</span>REACT</span>
+          <span class="flex items-center gap-2.5"><span class="text-gold">//</span>NEXT.JS</span>
+          <span class="flex items-center gap-2.5"><span class="text-goldBright">//</span>SUPABASE</span>
+          <span class="flex items-center gap-2.5"><span class="text-gold">//</span>TYPESCRIPT</span>
+          <span class="flex items-center gap-2.5"><span class="text-goldBright">//</span>TAILWIND</span>
+          <span class="flex items-center gap-2.5"><span class="text-gold">//</span>FIGMA</span>
+          <span class="flex items-center gap-2.5"><span class="text-goldBright">//</span>VERCEL</span>
+        </div>
+        <div class="flex items-center gap-10 pr-10" aria-hidden="true">
+          <span class="flex items-center gap-2.5"><span class="text-goldBright">//</span>REACT</span>
+          <span class="flex items-center gap-2.5"><span class="text-gold">//</span>NEXT.JS</span>
+          <span class="flex items-center gap-2.5"><span class="text-goldBright">//</span>SUPABASE</span>
+          <span class="flex items-center gap-2.5"><span class="text-gold">//</span>TYPESCRIPT</span>
+          <span class="flex items-center gap-2.5"><span class="text-goldBright">//</span>TAILWIND</span>
+          <span class="flex items-center gap-2.5"><span class="text-gold">//</span>FIGMA</span>
+          <span class="flex items-center gap-2.5"><span class="text-goldBright">//</span>VERCEL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services" class="px-6 md:px-10 py-28 max-w-6xl mx-auto">
       <div class="reveal mb-12">
-        <div class="font-mono text-[10px] uppercase tracking-[0.26em] text-marigold mb-3">05 · The Engine</div>
-        <h2 class="font-serif font-semibold text-4xl sm:text-5xl md:text-6xl leading-[1.06] text-silver">
-          Systems in Development
+        <div class="font-mono text-[10px] tracking-[0.18em] text-goldBright uppercase mb-3">Capabilities</div>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl md:text-[44px] leading-[1.12] max-w-lg text-cream">
+          Services Tailored for Modern Platforms
         </h2>
       </div>
+      <div id="services-grid" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
 
-      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
-        <!-- Left: Deep Aubergine interactive systems list -->
-        <div class="lg:col-span-6 glass-aubergine rounded-2xl overflow-hidden flex flex-col justify-between" id="engine-list"></div>
+    <!-- SELECTED WORK (UPCOMING) -->
+    <section id="work" class="px-6 md:px-10 py-16 max-w-6xl mx-auto">
+      <div class="reveal flex items-end justify-between flex-wrap gap-4 mb-10">
+        <div>
+          <div class="font-mono text-[10px] tracking-[0.18em] text-goldBright uppercase mb-3">Selected Work · Upcoming</div>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl md:text-[44px] leading-[1.12] text-cream">
+            Upcoming Releases
+          </h2>
+        </div>
+        <p class="text-creamMuted text-xs sm:text-sm max-w-sm leading-relaxed">
+          Concepts and internal studio platforms currently in development for our 2026 release cycle.
+        </p>
+      </div>
+      <div id="work-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </section>
 
-        <!-- Right: Live visual preview framed in Ice Silver -->
-        <div class="lg:col-span-6">
-          <div class="engine-preview-frame rounded-2xl overflow-hidden h-full flex flex-col">
-            <div class="relative aspect-[4/3] lg:aspect-auto lg:flex-1 overflow-hidden bg-aubergineDeep">
-              <img id="engine-preview-img" src="assets/process-studio.jpg" alt="Delloq Engine Preview"
-                class="engine-preview-img w-full h-full object-cover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-aubergine via-transparent to-transparent"></div>
-              <div class="absolute top-4 left-4">
-                <span id="engine-preview-badge" class="badge-marigold">Upcoming · 2026</span>
-              </div>
-            </div>
-            <div class="p-6 border-t border-silver/20 bg-aubergine">
-              <div class="flex items-center justify-between gap-4 mb-2">
-                <h3 id="engine-preview-title" class="font-serif text-2xl sm:text-3xl text-silver">Delloq Core</h3>
-                <span id="engine-preview-num" class="font-mono text-xs text-marigold">01 / 03</span>
-              </div>
-              <p id="engine-preview-caption" class="font-sans text-xs sm:text-sm text-silverMuted leading-relaxed">
-                Hardened Node.js + Supabase backend foundation with RLS security, rate-limited APIs, and privacy-first visit analytics.
+    <!-- PROCESS -->
+    <section id="process" class="px-6 md:px-10 py-28 max-w-6xl mx-auto">
+      <div class="reveal mb-12">
+        <div class="font-mono text-[10px] tracking-[0.18em] text-goldBright uppercase mb-3">Methodology</div>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl md:text-[44px] leading-[1.12] text-cream">
+          How We Work
+        </h2>
+      </div>
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 space-y-4" id="process-list"></div>
+        <div class="lg:col-span-6 reveal">
+          <div class="studio-card rounded-2xl overflow-hidden">
+            <img src="assets/process-studio.jpg" alt="Delloq Studio Workspace" class="w-full h-72 sm:h-80 object-cover" style="filter: sepia(0.22) saturate(0.85);" />
+            <div class="p-6">
+              <div id="process-phase-num" class="font-mono text-[10px] uppercase tracking-[0.18em] text-goldBright mb-1.5">Phase 01</div>
+              <h3 id="process-phase-title" class="font-serif font-bold text-2xl text-cream mb-2">Discovery</h3>
+              <p id="process-phase-desc" class="text-creamMuted text-xs sm:text-sm leading-relaxed">
+                Unearthing baseline expectations, system dependencies, constraints, and operational goals.
               </p>
             </div>
           </div>
@@ -310,45 +290,39 @@
       </div>
     </section>
 
-    <!-- ===================================================================
-         CONTACT SECTION (Connected to /api/contact + Supabase + Security)
-         =================================================================== -->
-    <section id="contact" class="relative px-6 md:px-10 py-28 max-w-6xl mx-auto">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+    <!-- CONTACT -->
+    <section id="contact" class="px-6 md:px-10 py-24 max-w-6xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
         <div class="reveal">
-          <div class="font-mono text-[10px] uppercase tracking-[0.26em] text-marigold mb-4">Start a Conversation</div>
-          <h2 class="font-serif font-semibold text-4xl sm:text-5xl leading-[1.08] text-silver mb-6">
-            Reserve a slot for our <span class="italic text-marigold">upcoming</span> 2026 build cycle.
+          <div class="font-mono text-[10px] tracking-[0.18em] text-goldBright uppercase mb-3">Contact</div>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl md:text-[42px] leading-[1.12] text-cream mb-8 max-w-md">
+            Let's Bring Intentional Design to Your Platform
           </h2>
-          <p class="font-sans text-sm text-silverMuted leading-relaxed max-w-md mb-10">
-            Tell us about your platform, brand, or upcoming launch. All submissions are validated, rate-limited, and stored privately via Supabase RLS.
-          </p>
-
           <div class="space-y-4 text-xs sm:text-sm">
-            <button id="copy-email-btn" type="button" class="flex items-center gap-3.5 text-silverMuted hover:text-silver transition-colors group">
-              <span class="w-9 h-9 rounded-full border border-silver/20 bg-aubergine flex items-center justify-center text-marigold font-mono text-xs group-hover:border-marigold transition-colors">E</span>
+            <button id="copy-email-btn" type="button" class="flex items-center gap-3.5 text-creamMuted hover:text-cream transition-colors group">
+              <span class="w-8 h-8 rounded-full border border-gold/25 bg-umber/60 flex items-center justify-center text-goldBright text-xs group-hover:border-goldBright transition-colors">E</span>
               <span>delloqstudio@gmail.com</span>
-              <span class="text-[9.5px] font-mono uppercase text-silver/50 group-hover:text-marigold">(copy)</span>
+              <span class="text-[9.5px] font-mono uppercase text-creamFaint group-hover:text-goldBright">(copy)</span>
             </button>
-            <button id="copy-phone-btn" type="button" class="flex items-center gap-3.5 text-silverMuted hover:text-silver transition-colors group">
-              <span class="w-9 h-9 rounded-full border border-silver/20 bg-aubergine flex items-center justify-center text-marigold font-mono text-xs group-hover:border-marigold transition-colors">P</span>
+            <button id="copy-phone-btn" type="button" class="flex items-center gap-3.5 text-creamMuted hover:text-cream transition-colors group">
+              <span class="w-8 h-8 rounded-full border border-gold/25 bg-umber/60 flex items-center justify-center text-goldBright text-xs group-hover:border-goldBright transition-colors">P</span>
               <span>7306945684</span>
-              <span class="text-[9.5px] font-mono uppercase text-silver/50 group-hover:text-marigold">(copy)</span>
+              <span class="text-[9.5px] font-mono uppercase text-creamFaint group-hover:text-goldBright">(copy)</span>
             </button>
-            <div class="flex items-center gap-3.5 text-silverMuted">
-              <span class="w-9 h-9 rounded-full border border-silver/20 bg-aubergine flex items-center justify-center text-silver font-mono text-xs">L</span>
+            <div class="flex items-center gap-3.5 text-creamMuted">
+              <span class="w-8 h-8 rounded-full border border-gold/25 bg-umber/60 flex items-center justify-center text-cream text-xs">L</span>
               <span>London | Remote</span>
             </div>
-            <div class="flex items-center gap-3.5 text-silverMuted">
-              <span class="w-9 h-9 rounded-full border border-silver/20 bg-aubergine flex items-center justify-center text-marigold font-mono text-xs">T</span>
+            <div class="flex items-center gap-3.5 text-creamMuted">
+              <span class="w-8 h-8 rounded-full border border-gold/25 bg-umber/60 flex items-center justify-center text-gold text-xs">T</span>
               <span>&lt; 24h response time</span>
             </div>
           </div>
 
-          <div id="saved-inquiries-box" class="hidden mt-8 p-3.5 rounded-xl border border-silver/15 bg-aubergine/80 text-[11px] font-mono text-silverMuted max-w-xs">
+          <div id="saved-inquiries-box" class="hidden mt-8 p-3.5 rounded-xl border border-gold/20 bg-umber/50 text-[11px] font-mono text-creamMuted max-w-xs">
             <div class="flex items-center justify-between gap-3">
-              <span>Sent from this browser: <strong id="saved-count" class="text-silver">0</strong></span>
-              <button id="clear-inquiries-btn" type="button" class="hover:text-marigold underline transition-colors">Clear</button>
+              <span>Saved locally: <strong id="saved-count" class="text-cream">0</strong></span>
+              <button id="clear-inquiries-btn" type="button" class="text-creamFaint hover:text-goldBright underline">Clear</button>
             </div>
           </div>
         </div>
@@ -356,7 +330,6 @@
         <div class="reveal">
           <div class="studio-card rounded-2xl p-6 sm:p-8">
             <form id="contact-form" class="space-y-4" novalidate>
-              <!-- Honeypot field for bot filtering -->
               <div class="hidden" aria-hidden="true">
                 <label for="f-website">Website</label>
                 <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
@@ -364,26 +337,24 @@
 
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="f-name" class="text-[9.5px] font-mono text-silverMuted tracking-[0.14em] uppercase">Name *</label>
+                  <label for="f-name" class="text-[9.5px] font-mono text-creamFaint tracking-[0.12em] uppercase">Name *</label>
                   <input id="f-name" name="name" type="text" required maxlength="200" placeholder="Your name"
                     class="field w-full mt-1.5 rounded-lg px-3.5 py-2.5 text-xs" />
                 </div>
                 <div>
-                  <label for="f-company" class="text-[9.5px] font-mono text-silverMuted tracking-[0.14em] uppercase">Company</label>
+                  <label for="f-company" class="text-[9.5px] font-mono text-creamFaint tracking-[0.12em] uppercase">Company</label>
                   <input id="f-company" name="company" type="text" maxlength="200" placeholder="Your company"
                     class="field w-full mt-1.5 rounded-lg px-3.5 py-2.5 text-xs" />
                 </div>
               </div>
-
               <div>
-                <label for="f-email" class="text-[9.5px] font-mono text-silverMuted tracking-[0.14em] uppercase">Email *</label>
+                <label for="f-email" class="text-[9.5px] font-mono text-creamFaint tracking-[0.12em] uppercase">Email *</label>
                 <input id="f-email" name="email" type="email" required maxlength="254" placeholder="you@company.com"
                   class="field w-full mt-1.5 rounded-lg px-3.5 py-2.5 text-xs" />
               </div>
-
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="f-service" class="text-[9.5px] font-mono text-silverMuted tracking-[0.14em] uppercase">Service</label>
+                  <label for="f-service" class="text-[9.5px] font-mono text-creamFaint tracking-[0.12em] uppercase">Service</label>
                   <select id="f-service" name="service" class="field w-full mt-1.5 rounded-lg px-3.5 py-2.5 text-xs">
                     <option>Web Development</option>
                     <option>UI/UX Design</option>
@@ -392,7 +363,7 @@
                   </select>
                 </div>
                 <div>
-                  <label for="f-budget" class="text-[9.5px] font-mono text-silverMuted tracking-[0.14em] uppercase">Budget Range</label>
+                  <label for="f-budget" class="text-[9.5px] font-mono text-creamFaint tracking-[0.12em] uppercase">Budget Range</label>
                   <select id="f-budget" name="budget" class="field w-full mt-1.5 rounded-lg px-3.5 py-2.5 text-xs">
                     <option>$15k–$50k</option>
                     <option>$50k–$100k</option>
@@ -400,18 +371,15 @@
                   </select>
                 </div>
               </div>
-
               <div>
-                <label for="f-message" class="text-[9.5px] font-mono text-silverMuted tracking-[0.14em] uppercase">Message *</label>
-                <textarea id="f-message" name="message" rows="4" required maxlength="5000" placeholder="Tell us about your upcoming project..."
+                <label for="f-message" class="text-[9.5px] font-mono text-creamFaint tracking-[0.12em] uppercase">Message *</label>
+                <textarea id="f-message" name="message" rows="4" required maxlength="5000" placeholder="Tell us about your platform..."
                   class="field w-full mt-1.5 rounded-lg px-3.5 py-2.5 text-xs resize-none"></textarea>
               </div>
-
-              <p id="form-error" class="hidden text-[11px] font-mono text-marigold"></p>
-
+              <p id="form-error" class="hidden text-[11px] font-mono text-goldBright"></p>
               <button id="submit-btn" type="submit"
-                class="pill-btn-marigold text-[10.5px] font-mono uppercase tracking-[0.12em] px-7 py-3 rounded-full inline-flex items-center justify-center gap-2">
-                <span id="submit-text">Send Inquiry</span>
+                class="gold-btn text-[10.5px] font-mono uppercase tracking-[0.1em] px-6 py-2.5 rounded-full inline-flex items-center justify-center gap-2">
+                <span id="submit-text">Send Message</span>
                 <svg id="submit-spinner" class="hidden w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none">
                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
                   <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
@@ -420,13 +388,12 @@
             </form>
 
             <div id="form-success" class="hidden text-center py-8 space-y-4">
-              <div class="w-12 h-12 mx-auto rounded-full bg-marigold text-inkDark flex items-center justify-center font-mono font-bold text-sm">OK</div>
-              <h3 class="font-serif font-semibold text-2xl text-silver">Inquiry Received</h3>
-              <p class="text-silverMuted text-xs max-w-xs mx-auto leading-relaxed">
-                Thanks <span id="success-name" class="text-silver font-medium"></span> — we received your note about <span id="success-service" class="text-marigold"></span> and will reply within 24 hours.
+              <div class="w-12 h-12 mx-auto rounded-full bg-goldBright flex items-center justify-center text-espresso text-sm font-mono font-bold">OK</div>
+              <h3 class="font-serif font-bold text-2xl text-cream">Message Received</h3>
+              <p class="text-creamMuted text-xs max-w-xs mx-auto leading-relaxed">
+                Thanks <span id="success-name" class="text-cream font-medium"></span> — we received your inquiry (<span id="success-service" class="text-goldBright"></span>) and will reply within 24 hours.
               </p>
-              <button id="reset-form-btn" type="button"
-                class="border border-silver/25 text-[10.5px] font-mono uppercase tracking-wider text-silver px-5 py-2 rounded-full hover:border-marigold hover:text-marigold transition-colors">
+              <button id="reset-form-btn" type="button" class="glass-btn text-[10.5px] font-mono uppercase tracking-wider px-5 py-2 rounded-full">
                 Send another
               </button>
             </div>
@@ -436,480 +403,330 @@
     </section>
   </main>
 
-  <!-- =====================================================================
-       PAGE 6: THE GROUNDING (LIGHT-MODE ICE SILVER FOOTER)
-       ===================================================================== -->
-  <footer id="grounding" class="grounding-footer relative pt-20 pb-4 overflow-hidden">
-    <div class="px-6 md:px-10 max-w-7xl mx-auto">
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-10 border-b border-aubergine/15">
-        <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-aubergine/75">06 · The Grounding</span>
-        <div class="flex items-center gap-3">
-          <a href="#contact" class="pill-btn-marigold font-mono text-[10px] uppercase tracking-[0.14em] px-5 py-2.5 rounded-full">
-            Start a Project
+  <!-- FOOTER -->
+  <footer class="mt-10 bg-espresso/85 backdrop-blur-md">
+    <div class="footer-hairline"></div>
+    <div class="px-6 md:px-10 py-14 max-w-6xl mx-auto">
+      <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-10">
+        <div>
+          <a href="#top" class="inline-flex items-center gap-2 mb-3">
+            <span class="font-serif font-bold text-xl text-cream">Delloq</span>
+            <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-goldBright">Studio</span>
           </a>
-          <a href="#arrival" aria-label="Back to top"
-            class="border border-aubergine/30 hover:border-aubergine font-mono text-[10px] uppercase tracking-[0.14em] px-4 py-2.5 rounded-full text-aubergine transition-colors">
-            Top ↑
-          </a>
+          <p class="text-creamFaint text-xs leading-relaxed">Digital experience, crafted with intent.</p>
         </div>
-      </div>
-
-      <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-10 py-14">
         <div>
-          <div class="font-mono text-[9.5px] uppercase tracking-[0.18em] text-aubergine/60 mb-3">Email</div>
-          <button type="button" data-copy="delloqstudio@gmail.com" class="font-sans text-sm font-medium text-aubergine underline underline-offset-4">
-            delloqstudio@gmail.com
-          </button>
-          <p class="text-xs text-aubergine/70 mt-2">Direct studio inbox.</p>
+          <div class="font-mono text-[9.5px] tracking-[0.16em] text-creamFaint uppercase mb-4">Studio</div>
+          <div class="space-y-2.5 text-xs text-creamMuted">
+            <div><button type="button" data-info-modal="about" class="hover:text-cream transition-colors">About</button></div>
+            <div><button type="button" data-info-modal="careers" class="hover:text-cream transition-colors">Careers</button></div>
+            <div><button type="button" data-info-modal="blog" class="hover:text-cream transition-colors">Blog</button></div>
+          </div>
         </div>
-
         <div>
-          <div class="font-mono text-[9.5px] uppercase tracking-[0.18em] text-aubergine/60 mb-3">Location</div>
-          <p class="font-sans text-sm font-medium text-aubergine">London | Remote</p>
-          <p class="text-xs text-aubergine/70 mt-2">Working worldwide.</p>
+          <div class="font-mono text-[9.5px] tracking-[0.16em] text-creamFaint uppercase mb-4">Connect</div>
+          <div class="space-y-2.5 text-xs text-creamMuted">
+            <div><a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="hover:text-cream transition-colors">Twitter</a></div>
+            <div><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-cream transition-colors">Instagram</a></div>
+            <div><a href="https://www.linkedin.com/company/145669343" target="_blank" rel="noopener noreferrer" class="hover:text-cream transition-colors">LinkedIn</a></div>
+          </div>
         </div>
-
         <div>
-          <div class="font-mono text-[9.5px] uppercase tracking-[0.18em] text-aubergine/60 mb-3">Phone</div>
-          <button type="button" data-copy="7306945684" class="font-sans text-sm font-medium text-aubergine underline underline-offset-4">
-            7306945684
-          </button>
-          <p class="text-xs text-aubergine/70 mt-2">&lt; 24h response time.</p>
-        </div>
-
-        <div>
-          <div class="font-mono text-[9.5px] uppercase tracking-[0.18em] text-aubergine/60 mb-3">Inquiry Note</div>
-          <p class="font-sans text-xs text-aubergine/80 leading-relaxed mb-3">
-            Now accepting inquiries for upcoming Q4 2026 web builds, design systems, and brand launches.
-          </p>
-          <div class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-wider text-aubergine/80">
-            <a href="https://www.linkedin.com/company/145669343" target="_blank" rel="noopener noreferrer" class="underline">LinkedIn</a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="underline">Twitter</a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="underline">Instagram</a>
+          <div class="font-mono text-[9.5px] tracking-[0.16em] text-creamFaint uppercase mb-4">Legal</div>
+          <div class="space-y-2.5 text-xs text-creamMuted">
+            <div><button type="button" data-info-modal="privacy" class="hover:text-cream transition-colors">Privacy</button></div>
+            <div><button type="button" data-info-modal="terms" class="hover:text-cream transition-colors">Terms</button></div>
           </div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 text-[10px] font-mono uppercase tracking-[0.14em] text-aubergine/65">
-        <span>© 2026 Delloq Studio. All rights reserved.</span>
-        <div class="flex items-center gap-5">
-          <button type="button" data-info-modal="about" class="underline">About</button>
-          <button type="button" data-info-modal="careers" class="underline">Careers</button>
-          <button type="button" data-info-modal="privacy" class="underline">Privacy</button>
-          <button type="button" data-info-modal="terms" class="underline">Terms</button>
-        </div>
+      <div class="flex flex-wrap justify-between items-center gap-4 mt-14 pt-6 border-t border-gold/15 text-creamFaint text-[10px] font-mono">
+        <span>© 2026 Delloq Studio.</span>
+        <span>Built with precision. Shipped with scale.</span>
       </div>
-    </div>
-
-    <!-- Edge-to-edge signature wordmark -->
-    <div class="w-full text-center overflow-hidden pt-2">
-      <div class="grounding-wordmark whitespace-nowrap">DELLOQ<span class="text-[0.36em] align-super font-sans font-normal">®</span></div>
     </div>
   </footer>
 
-  <!-- REUSABLE MODAL -->
-  <div id="modal-backdrop" class="modal-backdrop fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-panel w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-aubergine border border-silver/25 rounded-2xl shadow-2xl">
-      <div class="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 border-b border-silver/15 bg-aubergine/95 backdrop-blur-md">
-        <span id="modal-kicker" class="font-mono text-[10px] uppercase tracking-[0.18em] text-marigold"></span>
+  <!-- MODAL -->
+  <div id="modal-backdrop" class="modal-backdrop fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
+    <div class="modal-panel w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-umber/95 backdrop-blur-xl border border-gold/25 rounded-2xl shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 border-b border-gold/15 bg-espresso/90 backdrop-blur-md">
+        <span id="modal-kicker" class="font-mono text-[10px] uppercase tracking-[0.16em] text-goldBright"></span>
         <button id="modal-close" type="button" aria-label="Close dialog"
-          class="font-mono text-[10px] uppercase border border-silver/25 text-silver hover:border-marigold hover:text-marigold px-3 py-1 rounded-full transition-colors">
-          [CLOSE]
+          class="w-8 h-8 rounded-full border border-gold/25 flex items-center justify-center text-creamMuted hover:text-cream hover:border-goldBright transition-colors text-xs">
+          X
         </button>
       </div>
-      <div id="modal-body" class="p-6 sm:p-8 text-silver"></div>
+      <div id="modal-body" class="p-6 sm:p-8 text-cream"></div>
     </div>
   </div>
 
   <!-- TOAST -->
-  <div id="toast" class="toast fixed bottom-5 right-5 z-[90] max-w-xs bg-aubergineDeep border border-marigold/60 text-silver text-[11px] font-mono px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5">
-    <span class="w-1.5 h-1.5 rounded-full bg-marigold shrink-0"></span>
+  <div id="toast" class="toast fixed bottom-5 right-5 z-[100] max-w-xs bg-umber/95 backdrop-blur-md border border-gold/40 text-cream text-[11px] font-mono px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5">
+    <span class="w-1.5 h-1.5 rounded-full bg-goldBright shrink-0"></span>
     <span id="toast-text">Done</span>
   </div>
 
 <script>
 /* =========================================================================
-   1. METALLIC ICE SILVER STARFIELD CANVAS
+   1. PLAYFUL INTRO CHOREOGRAPHY
+   Broken brown-gold screen -> DELLOQ cartoon pop -> STUDIO bumps from right
+   -> Dizzy stars + circle over 'D' -> Glides to top-left navbar -> Ink hero
    ========================================================================= */
-(function initStarfield() {
-  const canvas = document.getElementById('bg-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let w = 0, h = 0, stars = [], raf = null;
+const introOverlay = document.getElementById('intro-overlay');
+const introStage = document.getElementById('intro-stage');
+const introDelloq = document.getElementById('intro-delloq');
+const introStudio = document.getElementById('intro-studio');
+const dizzyHalo = document.getElementById('dizzy-halo');
+const navBrand = document.getElementById('nav-brand');
+const skipBtn = document.getElementById('intro-skip');
+let introTimers = [];
 
-  function resize() {
-    w = window.innerWidth;
-    h = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function seed() {
-    const count = w < 768 ? 55 : 110;
-    stars = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 1.6 + 0.35,
-      vx: (Math.random() - 0.5) * 0.14,
-      vy: -(Math.random() * 0.22 + 0.04),
-      alpha: Math.random() * 0.55 + 0.15,
-      gold: Math.random() < 0.14
-    }));
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    for (const s of stars) {
-      if (!reduced) {
-        s.x += s.vx;
-        s.y += s.vy;
-        if (s.y < -10) { s.y = h + 10; s.x = Math.random() * w; }
-        if (s.x < -10) s.x = w + 10;
-        if (s.x > w + 10) s.x = -10;
-      }
-      ctx.globalAlpha = s.alpha;
-      ctx.fillStyle = s.gold ? '#FFB200' : '#D9EAFD';
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    if (!reduced) raf = requestAnimationFrame(draw);
-  }
-
-  resize();
-  seed();
-  draw();
-  window.addEventListener('resize', () => { resize(); seed(); if (reduced) draw(); });
-})();
-
-/* =========================================================================
-   2. HERO LOGO MOTION (Replays on load + whenever scrolled back into hero)
-   ========================================================================= */
-const heroWordmark = document.getElementById('hero-wordmark');
-const heroSection = document.getElementById('arrival');
-let heroAnimating = false;
-
-function triggerHeroMotion() {
-  if (!heroWordmark || heroAnimating) return;
-  heroAnimating = true;
-  heroWordmark.classList.remove('animate');
-  void heroWordmark.offsetWidth; // Force reflow so CSS keyframes restart cleanly
-  heroWordmark.classList.add('animate');
-  setTimeout(() => { heroAnimating = false; }, 1900);
+function clearIntroTimers() {
+  introTimers.forEach((t) => clearTimeout(t));
+  introTimers = [];
 }
 
-triggerHeroMotion();
-
-if ('IntersectionObserver' in window && heroSection) {
-  let leftHero = false;
-  const heroObserver = new IntersectionObserver((entries) => {
-    const entry = entries[0];
-    if (!entry.isIntersecting) {
-      leftHero = true;
-    } else if (leftHero) {
-      leftHero = false;
-      triggerHeroMotion();
-    }
-  }, { threshold: 0.4 });
-  heroObserver.observe(heroSection);
+function finishIntro() {
+  clearIntroTimers();
+  introOverlay.classList.add('done');
+  navBrand.style.opacity = '1';
+  document.body.classList.add('hero-ready');
+  document.body.style.overflow = '';
 }
 
-/* =========================================================================
-   3. AMBIENT SOUND TOGGLE (Web Audio API — off by default)
-   ========================================================================= */
-let audioCtx = null, masterGain = null, soundOn = false;
-const soundBtn = document.getElementById('sound-toggle');
-const soundLabel = document.getElementById('sound-label');
-const soundDot = document.getElementById('sound-dot');
+function flyToTopLeft() {
+  const stageRect = introStage.getBoundingClientRect();
+  const targetRect = navBrand.getBoundingClientRect();
+  const dx = (targetRect.left + targetRect.width / 2) - (stageRect.left + stageRect.width / 2);
+  const dy = (targetRect.top + targetRect.height / 2) - (stageRect.top + stageRect.height / 2);
+  const scale = Math.max(0.24, Math.min(0.36, targetRect.width / Math.max(1, stageRect.width)));
 
-function toggleSound() {
-  if (!soundOn) {
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!audioCtx) {
-        audioCtx = new AC();
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.0001;
-        masterGain.connect(audioCtx.destination);
+  introOverlay.classList.add('fading-cracks');
+  introStage.style.transition = 'transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease 0.25s';
+  introStage.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`;
 
-        const freqs = [110, 164.81, 220];
-        freqs.forEach((f, idx) => {
-          const osc = audioCtx.createOscillator();
-          const filter = audioCtx.createBiquadFilter();
-          osc.type = idx === 1 ? 'triangle' : 'sine';
-          osc.frequency.value = f;
-          filter.type = 'lowpass';
-          filter.frequency.value = 340;
-          osc.connect(filter);
-          filter.connect(masterGain);
-          osc.start();
-        });
-      }
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      masterGain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.6);
-      soundOn = true;
-      soundLabel.textContent = '[SOUND ON]';
-      soundDot.className = 'w-1.5 h-1.5 rounded-full bg-marigold';
-      soundBtn.setAttribute('aria-pressed', 'true');
-    } catch {
-      showToast('Audio unavailable in this browser');
-    }
-  } else {
-    if (masterGain && audioCtx) {
-      masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
-    }
-    soundOn = false;
-    soundLabel.textContent = '[SOUND OFF]';
-    soundDot.className = 'w-1.5 h-1.5 rounded-full bg-silver/50';
-    soundBtn.setAttribute('aria-pressed', 'false');
+  // Reveal hero ink stream & handwritten headline right as it lands
+  document.body.classList.add('hero-ready');
+
+  introTimers.push(setTimeout(() => {
+    navBrand.style.opacity = '1';
+    introStage.style.opacity = '0';
+    introOverlay.classList.add('done');
+    document.body.style.overflow = '';
+  }, 850));
+}
+
+function playIntro() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    finishIntro();
+    return;
   }
+  clearIntroTimers();
+  document.body.style.overflow = 'hidden';
+  document.body.classList.remove('hero-ready');
+  navBrand.style.opacity = '0';
+
+  introOverlay.classList.remove('done', 'fading-cracks');
+  introStage.style.transition = 'none';
+  introStage.style.transform = 'none';
+  introStage.style.opacity = '1';
+
+  introDelloq.classList.remove('pop-in', 'bumped');
+  introStudio.classList.remove('dash-bump');
+  dizzyHalo.classList.remove('active');
+  void introDelloq.offsetWidth;
+
+  // Beat 1: DELLOQ pops out like a cartoon character
+  introTimers.push(setTimeout(() => {
+    introDelloq.classList.add('pop-in');
+  }, 220));
+
+  // Beat 2: STUDIO rushes in from the right & bumps DELLOQ
+  introTimers.push(setTimeout(() => {
+    introStudio.classList.add('dash-bump');
+  }, 980));
+
+  introTimers.push(setTimeout(() => {
+    introDelloq.classList.remove('pop-in');
+    introDelloq.style.opacity = '1';
+    void introDelloq.offsetWidth;
+    introDelloq.classList.add('bumped');
+  }, 1340));
+
+  // Beat 3: Dizzy halo + spinning stars pop over the letter 'D'
+  introTimers.push(setTimeout(() => {
+    dizzyHalo.classList.add('active');
+  }, 1480));
+
+  // Beat 4: Glide smoothly to the top-left navbar brand spot
+  introTimers.push(setTimeout(() => {
+    dizzyHalo.classList.remove('active');
+    flyToTopLeft();
+  }, 2950));
 }
-soundBtn.addEventListener('click', toggleSound);
 
-/* =========================================================================
-   4. MENU OVERLAY & SCROLL PROGRESS
-   ========================================================================= */
-const menuOverlay = document.getElementById('menu-overlay');
-const menuOpenBtn = document.getElementById('menu-open-btn');
-const menuCloseBtn = document.getElementById('menu-close-btn');
+skipBtn.addEventListener('click', finishIntro);
+document.getElementById('replay-intro-btn').addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  playIntro();
+});
+playIntro();
 
-function setMenuOpen(open) {
-  menuOverlay.classList.toggle('open', open);
-  menuOverlay.setAttribute('aria-hidden', String(!open));
-  menuOpenBtn.setAttribute('aria-expanded', String(open));
-  document.body.style.overflow = open ? 'hidden' : '';
-}
+/* Mobile menu */
+const mobileBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+mobileBtn.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('hidden') === false;
+  mobileBtn.setAttribute('aria-expanded', String(open));
+});
+document.querySelectorAll('.mobile-nav-link').forEach((a) => {
+  a.addEventListener('click', () => {
+    mobileMenu.classList.add('hidden');
+    mobileBtn.setAttribute('aria-expanded', 'false');
+  });
+});
 
-menuOpenBtn.addEventListener('click', () => setMenuOpen(true));
-menuCloseBtn.addEventListener('click', () => setMenuOpen(false));
-menuOverlay.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenuOpen(false)));
-
+/* Scroll progress */
 const progressBar = document.getElementById('scroll-progress');
 window.addEventListener('scroll', () => {
   const max = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
-  progressBar.style.width = `${pct}%`;
+  progressBar.style.width = `${max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`;
 }, { passive: true });
 
 /* =========================================================================
-   5. DATA: UPCOMING SHOWCASE (PAGE 3) & ENGINE SYSTEMS (PAGE 5)
+   2. DATA & RENDERERS
    ========================================================================= */
-const UPCOMING_PROJECTS = [
-  {
-    id: 'lumina',
-    category: 'Upcoming · AI Interface',
-    year: '2026',
-    title: 'Lumina OS',
-    role: 'UI/UX & Motion',
-    image: 'assets/lumina-ai.jpg',
-    summary: 'Next-generation editorial workspace designed for clarity, ambient motion, and high-trust product storytelling.',
-    details: 'Currently in internal prototype phase. Built around a modular design token architecture, subtle serif hierarchy, and instant edge-delivered assets.'
-  },
-  {
-    id: 'aethon',
-    category: 'Upcoming · Fintech Web',
-    year: '2026',
-    title: 'Aethon Desk',
-    role: 'Full-Stack & Security',
-    image: 'assets/aethon-finance.jpg',
-    summary: 'Precision financial platform concept backed by Supabase RLS, structured API validation, and quiet dark-mode readability.',
-    details: 'Designed for zero clutter under heavy data loads, combining strict server-side input checks, rate limiting, and fast tabular rendering.'
-  },
-  {
-    id: 'verdant',
-    category: 'Upcoming · Brand System',
-    year: '2026',
-    title: 'Verdant Bio',
-    role: 'Brand & Digital',
-    image: 'assets/verdant-health.jpg',
-    summary: 'Identity and web flagship pairing nostalgic editorial serif craft with calm, accessible modern web standards.',
-    details: 'Focuses on WCAG-aware contrast, responsive layout scales, reduced-motion accessibility, and memorable visual pacing.'
-  }
+const SERVICES = [
+  { num: '01', icon: 'DEV', title: 'Web Development', short: 'Architecting blindingly fast, accessible, and future-proof digital applications with rock-solid server-side integration.', tags: ['React', 'Next.js', 'PostgreSQL', 'Supabase'] },
+  { num: '02', icon: 'UI', title: 'UI/UX Design', short: 'Delivering highly refined, modern user experiences rooted in deep user research, logical architecture, and visual precision.', tags: ['Figma', 'Research', 'Systems', 'Prototypes'] },
+  { num: '03', icon: 'ID', title: 'Brand Identity', short: 'Defining expressive brand ecosystems, dynamic type scales, color methodologies, and logo guidelines designed to stand out.', tags: ['Logos', 'Typography', 'Strategy', 'Print'] },
+  { num: '04', icon: 'FX', title: 'Motion & Interaction', short: 'Breathing life into interfaces with thoughtful choreography, crisp transitions, and lightweight interactive storytelling.', tags: ['Motion', 'SVG', 'Interaction', 'A11y'] }
 ];
 
-const ENGINE_SYSTEMS = [
-  {
-    num: '01 / 03',
-    title: 'Delloq Core',
-    badge: 'Upcoming · Backend',
-    image: 'assets/process-studio.jpg',
-    desc: 'Hardened Node.js + Supabase backend foundation with Row Level Security (RLS), rate-limited contact APIs, security headers, and privacy-first page view analytics.',
-    tags: ['Node.js', 'Supabase', 'RLS', 'Security']
-  },
-  {
-    num: '02 / 03',
-    title: 'Delloq Design OS',
-    badge: 'Upcoming · Design Kit',
-    image: 'assets/lumina-ai.jpg',
-    desc: 'Expressive editorial token library pairing classic serif display scales with clean sans-serif body text, accessible contrast pairs, and modular cards.',
-    tags: ['Figma', 'Tailwind', 'Tokens', 'Typography']
-  },
-  {
-    num: '03 / 03',
-    title: 'Delloq Motion Lab',
-    badge: 'Upcoming · Interaction',
-    image: 'assets/noctis-studio.jpg',
-    desc: 'Scroll-triggered logo choreography, kinetic marquee engines, 3D metallic accents, and reduced-motion-safe ambient WebGL/Canvas layers.',
-    tags: ['CSS Keyframes', 'Canvas 2D', 'Web Audio', 'A11y']
-  }
+const UPCOMING_WORK = [
+  { title: 'Lumina OS', role: 'UI/UX & Motion', year: '2026', image: 'assets/lumina-ai.jpg', summary: 'Upcoming flagship workspace concept combining editorial serif craft with warm glass minimalism.' },
+  { title: 'Aethon Desk', role: 'Full-Stack & Security', year: '2026', image: 'assets/aethon-finance.jpg', summary: 'Upcoming financial web platform backed by Supabase RLS, API validation, and clean readability.' },
+  { title: 'Verdant Bio', role: 'Brand & Digital', year: '2026', image: 'assets/verdant-health.jpg', summary: 'Upcoming brand system and web flagship built around accessible typography and scalable layout tokens.' }
 ];
 
-/* Render Page 3: The Proof */
-const proofGrid = document.getElementById('proof-grid');
-UPCOMING_PROJECTS.forEach((p) => {
-  const card = document.createElement('article');
-  card.className = 'proof-card rounded-2xl flex flex-col reveal cursor-pointer group';
+const PROCESS_STEPS = [
+  { num: '01', title: 'Discovery', desc: 'Unearthing baseline expectations, system dependencies, constraints, and operational goals.' },
+  { num: '02', title: 'Strategy', desc: 'Defining architectural structure, user mapping, technology stacks, and feature priority blueprints.' },
+  { num: '03', title: 'Design', desc: 'Expressive interface layouts, design tokens, micro-interactions, and visual identity synthesis.' },
+  { num: '04', title: 'Engineering', desc: 'Production-hardened code, Supabase backends, RLS security, and responsive deployment.' }
+];
+
+const servicesGrid = document.getElementById('services-grid');
+SERVICES.forEach((s) => {
+  const card = document.createElement('div');
+  card.className = 'studio-card rounded-2xl p-7 reveal';
   card.innerHTML = `
-    <div class="relative aspect-[4/3] overflow-hidden border-b border-silver/15">
-      <img src="${p.image}" alt="${p.title} upcoming preview" class="w-full h-full object-cover" />
-      <div class="absolute inset-0 bg-gradient-to-t from-aubergine/90 via-transparent to-transparent"></div>
-      <div class="absolute top-3.5 left-3.5"><span class="badge-marigold">${p.category}</span></div>
+    <div class="flex items-center justify-between mb-6">
+      <span class="font-mono text-[10px] tracking-[0.12em] px-2.5 py-1 rounded border border-gold/30 bg-gold/10 text-goldBright">${s.icon}</span>
+      <span class="font-mono text-[10px] text-creamFaint">${s.num}</span>
     </div>
-    <div class="p-6 flex flex-col flex-1 justify-between">
-      <div>
-        <div class="flex items-baseline justify-between gap-3 mb-2">
-          <h3 class="font-serif font-semibold text-3xl text-silver group-hover:text-marigold transition-colors">${p.title}</h3>
-          <span class="font-mono text-[10px] text-silverMuted">${p.year}</span>
-        </div>
-        <p class="font-sans text-xs text-silverMuted leading-relaxed">${p.summary}</p>
+    <h3 class="font-serif font-bold text-2xl text-cream mb-2.5">${s.title}</h3>
+    <p class="text-creamMuted text-xs sm:text-sm leading-relaxed mb-5">${s.short}</p>
+    <div class="flex flex-wrap gap-2">${s.tags.map(t => `<span class="tag-pill">${t}</span>`).join('')}</div>
+  `;
+  servicesGrid.appendChild(card);
+});
+
+const workGrid = document.getElementById('work-grid');
+UPCOMING_WORK.forEach((w) => {
+  const card = document.createElement('article');
+  card.className = 'work-card rounded-2xl cursor-pointer reveal group';
+  card.innerHTML = `
+    <div class="relative aspect-[4/3] overflow-hidden border-b border-gold/15">
+      <img src="${w.image}" alt="${w.title}" class="w-full h-full object-cover" />
+      <span class="absolute top-3 left-3 font-mono text-[9px] uppercase tracking-[0.14em] bg-goldBright text-espresso font-bold px-2.5 py-1 rounded-full">Upcoming</span>
+    </div>
+    <div class="p-6">
+      <div class="flex items-baseline justify-between gap-2 mb-2">
+        <h3 class="font-serif font-bold text-2xl text-cream group-hover:text-goldBright transition-colors">${w.title}</h3>
+        <span class="font-mono text-[10px] text-creamFaint">${w.year}</span>
       </div>
-      <div class="mt-6 pt-4 border-t border-silver/15 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.12em]">
-        <span class="text-silver/80">${p.role}</span>
-        <span class="text-marigold">Preview →</span>
-      </div>
+      <p class="text-creamMuted text-xs leading-relaxed mb-4">${w.summary}</p>
+      <div class="font-mono text-[9.5px] uppercase tracking-[0.12em] text-gold">${w.role}</div>
     </div>
   `;
   card.addEventListener('click', () => {
-    openModal(
-      `${p.category} · ${p.year}`,
-      `<img src="${p.image}" alt="${p.title}" class="w-full h-56 object-cover rounded-xl border border-silver/20 mb-6" />
-       <h3 class="font-serif font-semibold text-3xl sm:text-4xl text-silver mb-2">${p.title}</h3>
-       <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-marigold mb-4">${p.role} · Upcoming 2026</p>
-       <p class="font-sans text-sm text-silverMuted leading-relaxed mb-3">${p.summary}</p>
-       <p class="font-sans text-sm text-silverMuted leading-relaxed mb-6">${p.details}</p>
-       <a href="#contact" onclick="closeModal()" class="pill-btn-marigold inline-block font-mono text-[10.5px] uppercase tracking-[0.12em] px-6 py-2.5 rounded-full">Inquire about this release</a>`
-    );
+    openModal(`UPCOMING · ${w.year}`, `
+      <img src="${w.image}" alt="${w.title}" class="w-full h-56 object-cover rounded-xl border border-gold/20 mb-5" />
+      <h3 class="font-serif font-bold text-3xl text-cream mb-2">${w.title}</h3>
+      <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-goldBright mb-4">${w.role}</p>
+      <p class="text-creamMuted text-sm leading-relaxed mb-6">${w.summary}</p>
+      <a href="#contact" onclick="closeModal()" class="gold-btn inline-block text-[10.5px] font-mono uppercase tracking-wider px-5 py-2.5 rounded-full">Inquire about this release</a>
+    `);
   });
-  proofGrid.appendChild(card);
+  workGrid.appendChild(card);
 });
 
-/* Render Page 5: The Engine */
-const engineList = document.getElementById('engine-list');
-const previewImg = document.getElementById('engine-preview-img');
-const previewBadge = document.getElementById('engine-preview-badge');
-const previewTitle = document.getElementById('engine-preview-title');
-const previewNum = document.getElementById('engine-preview-num');
-const previewCaption = document.getElementById('engine-preview-caption');
-
-function setActiveEngine(index) {
-  const sys = ENGINE_SYSTEMS[index];
-  engineList.querySelectorAll('.engine-item').forEach((el, i) => {
-    el.classList.toggle('active', i === index);
-  });
-  previewImg.style.opacity = '0.25';
-  setTimeout(() => {
-    previewImg.src = sys.image;
-    previewImg.alt = `${sys.title} preview`;
-    previewBadge.textContent = sys.badge;
-    previewTitle.textContent = sys.title;
-    previewNum.textContent = sys.num;
-    previewCaption.textContent = sys.desc;
-    previewImg.style.opacity = '1';
-  }, 150);
-}
-
-ENGINE_SYSTEMS.forEach((sys, i) => {
-  const item = document.createElement('button');
-  item.type = 'button';
-  item.className = `engine-item text-left w-full p-6 sm:p-8 flex flex-col ${i === 0 ? 'active' : ''}`;
-  item.innerHTML = `
-    <div class="flex items-center justify-between gap-4 w-full">
-      <div class="flex items-center gap-3.5">
-        <span class="engine-indicator"></span>
-        <span class="font-serif font-semibold text-2xl sm:text-3xl text-silver">${sys.title}</span>
-      </div>
-      <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-marigold shrink-0">${sys.num}</span>
-    </div>
-    <div class="engine-desc w-full pl-5">
-      <p class="font-sans text-xs sm:text-sm text-silverMuted leading-relaxed mb-4">${sys.desc}</p>
-      <div class="flex flex-wrap gap-2">
-        ${sys.tags.map((t) => `<span class="badge-silver">${t}</span>`).join('')}
-      </div>
+const processList = document.getElementById('process-list');
+const pNum = document.getElementById('process-phase-num');
+const pTitle = document.getElementById('process-phase-title');
+const pDesc = document.getElementById('process-phase-desc');
+PROCESS_STEPS.forEach((st, idx) => {
+  const el = document.createElement('div');
+  el.className = `timeline-step studio-card rounded-xl p-5 flex items-start gap-4 ${idx === 0 ? 'active' : 'inactive'}`;
+  el.innerHTML = `
+    <span class="step-dot w-2.5 h-2.5 rounded-full border border-gold/40 mt-2 shrink-0"></span>
+    <div>
+      <div class="step-num font-mono text-[10px] uppercase tracking-[0.16em] text-creamFaint mb-1">Phase ${st.num}</div>
+      <h4 class="font-serif font-bold text-xl text-cream">${st.title}</h4>
+      <p class="text-creamMuted text-xs leading-relaxed mt-1">${st.desc}</p>
     </div>
   `;
-  item.addEventListener('click', () => setActiveEngine(i));
-  item.addEventListener('mouseenter', () => setActiveEngine(i));
-  engineList.appendChild(item);
+  el.addEventListener('click', () => {
+    processList.querySelectorAll('.timeline-step').forEach((n, i) => {
+      n.classList.toggle('active', i === idx);
+      n.classList.toggle('inactive', i !== idx);
+    });
+    pNum.textContent = `Phase ${st.num}`;
+    pTitle.textContent = st.title;
+    pDesc.textContent = st.desc;
+  });
+  processList.appendChild(el);
 });
 
-/* =========================================================================
-   6. REVEAL OBSERVER, MODAL & TOAST
-   ========================================================================= */
+/* Reveal observer */
 if ('IntersectionObserver' in window) {
-  const revObserver = new IntersectionObserver((entries) => {
+  const obs = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add('is-visible');
-        revObserver.unobserve(e.target);
-      }
+      if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
     });
-  }, { threshold: 0.14 });
-  document.querySelectorAll('.reveal').forEach((el) => revObserver.observe(el));
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
 } else {
   document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
 }
 
+/* Modal & Toast */
 const modalBackdrop = document.getElementById('modal-backdrop');
 const modalKicker = document.getElementById('modal-kicker');
 const modalBody = document.getElementById('modal-body');
-
 function openModal(kicker, html) {
   modalKicker.textContent = kicker;
   modalBody.innerHTML = html;
   modalBackdrop.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
-
 function closeModal() {
   modalBackdrop.classList.remove('open');
   document.body.style.overflow = '';
 }
-
 document.getElementById('modal-close').addEventListener('click', closeModal);
 modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal(); });
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { closeModal(); setMenuOpen(false); }
-});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
 const INFO_MODALS = {
-  about: {
-    kicker: 'STUDIO | ABOUT',
-    html: `<h3 class="font-serif text-3xl mb-4">About Delloq Studio</h3>
-           <p class="text-silverMuted text-sm leading-relaxed mb-3">Delloq Studio is a digital design &amp; engineering practice partnering with ambitious founders and teams to build interfaces that endure.</p>
-           <p class="text-silverMuted text-sm leading-relaxed">Direct inbox: <a href="mailto:delloqstudio@gmail.com" class="text-marigold underline">delloqstudio@gmail.com</a></p>`
-  },
-  careers: {
-    kicker: 'STUDIO | CAREERS',
-    html: `<h3 class="font-serif text-3xl mb-4">Work with Delloq</h3>
-           <p class="text-silverMuted text-sm leading-relaxed">We collaborate with senior engineers, editorial designers, and motion specialists for our upcoming 2026 cohort. Send your portfolio to <a href="mailto:delloqstudio@gmail.com" class="text-marigold underline">delloqstudio@gmail.com</a>.</p>`
-  },
-  privacy: {
-    kicker: 'LEGAL | PRIVACY',
-    html: `<h3 class="font-serif text-3xl mb-4">Privacy Policy</h3>
-           <p class="text-silverMuted text-sm leading-relaxed mb-3">Contact form submissions are stored securely in our private Supabase database with Row Level Security (RLS) enabled—no public read access is allowed.</p>
-           <p class="text-silverMuted text-sm leading-relaxed">Anonymous page visits are logged server-side using a daily salted SHA-256 hash so raw IP addresses are never saved.</p>`
-  },
-  terms: {
-    kicker: 'LEGAL | TERMS',
-    html: `<h3 class="font-serif text-3xl mb-4">Terms of Use</h3>
-           <p class="text-silverMuted text-sm leading-relaxed">All visual concepts, upcoming showcase previews, and brand assets on this site belong to Delloq Studio. Project timelines and deliverables are governed by individual client agreements.</p>`
-  }
+  about: { kicker: 'STUDIO | ABOUT', html: `<h3 class="font-serif font-bold text-3xl mb-3">About Delloq Studio</h3><p class="text-creamMuted text-sm leading-relaxed mb-3">We are a digital design studio partnering with ambitious companies to engineer precise interfaces, timeless visual identity, and scalable applications.</p><p class="text-creamMuted text-sm">Contact us at <a href="mailto:delloqstudio@gmail.com" class="text-goldBright underline">delloqstudio@gmail.com</a></p>` },
+  careers: { kicker: 'STUDIO | CAREERS', html: `<h3 class="font-serif font-bold text-3xl mb-3">Careers</h3><p class="text-creamMuted text-sm leading-relaxed">Interested in working with Delloq Studio? Send your portfolio to <a href="mailto:delloqstudio@gmail.com" class="text-goldBright underline">delloqstudio@gmail.com</a>.</p>` },
+  blog: { kicker: 'STUDIO | BLOG', html: `<h3 class="font-serif font-bold text-3xl mb-3">Journal</h3><p class="text-creamMuted text-sm leading-relaxed">Notes on interface craft, design systems, and engineering are coming soon.</p>` },
+  privacy: { kicker: 'LEGAL | PRIVACY', html: `<h3 class="font-serif font-bold text-3xl mb-3">Privacy Policy</h3><p class="text-creamMuted text-sm leading-relaxed">Contact submissions are stored privately in Supabase with Row Level Security (RLS). Anonymous visit logs use a daily salted hash so raw IP addresses are never stored.</p>` },
+  terms: { kicker: 'LEGAL | TERMS', html: `<h3 class="font-serif font-bold text-3xl mb-3">Terms of Use</h3><p class="text-creamMuted text-sm leading-relaxed">All visual concepts and studio assets on this site belong to Delloq Studio.</p>` }
 };
-
 document.querySelectorAll('[data-info-modal]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const info = INFO_MODALS[btn.dataset.infoModal];
@@ -923,24 +740,17 @@ function showToast(text) {
   document.getElementById('toast-text').textContent = text;
   toast.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
 }
-
-/* Copy helpers */
-function copyText(value, label) {
-  navigator.clipboard?.writeText(value)
-    .then(() => showToast(`${label} copied`))
-    .catch(() => showToast(value));
-}
-
-document.getElementById('copy-email-btn').addEventListener('click', () => copyText('delloqstudio@gmail.com', 'Email'));
-document.getElementById('copy-phone-btn').addEventListener('click', () => copyText('7306945684', 'Phone'));
-document.querySelectorAll('[data-copy]').forEach((el) => {
-  el.addEventListener('click', () => copyText(el.dataset.copy, 'Copied'));
+document.getElementById('copy-email-btn').addEventListener('click', () => {
+  navigator.clipboard?.writeText('delloqstudio@gmail.com').then(() => showToast('Email copied'));
+});
+document.getElementById('copy-phone-btn').addEventListener('click', () => {
+  navigator.clipboard?.writeText('7306945684').then(() => showToast('Phone copied'));
 });
 
 /* =========================================================================
-   7. CONTACT FORM -> POST /api/contact (Supabase + Rate Limit + Honeypot)
+   3. CONTACT FORM -> POST /api/contact (Supabase + Rate Limit + Honeypot)
    ========================================================================= */
 const KEY = 'delloq_sent_inquiries_v2';
 const form = document.getElementById('contact-form');
@@ -952,89 +762,67 @@ const success = document.getElementById('form-success');
 const savedBox = document.getElementById('saved-inquiries-box');
 const savedCount = document.getElementById('saved-count');
 
-function loadSaved() {
-  try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; }
-}
+function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } }
 function syncSaved() {
-  const items = loadSaved();
+  const items = load();
   savedCount.textContent = String(items.length);
   savedBox.classList.toggle('hidden', items.length === 0);
 }
 syncSaved();
-
 document.getElementById('clear-inquiries-btn').addEventListener('click', () => {
-  localStorage.removeItem(KEY);
-  syncSaved();
-  showToast('Local history cleared');
+  localStorage.removeItem(KEY); syncSaved(); showToast('Saved inquiries cleared');
 });
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   errEl.classList.add('hidden');
-
   const name = document.getElementById('f-name').value.trim();
   const company = document.getElementById('f-company').value.trim();
   const email = document.getElementById('f-email').value.trim();
-  const service = document.getElementById('f-service').value;
   const budget = document.getElementById('f-budget').value;
+  const service = document.getElementById('f-service').value;
   const message = document.getElementById('f-message').value.trim();
   const website = document.getElementById('f-website').value.trim();
 
   if (!name || !email || !message) {
     errEl.textContent = 'Please fill in your name, email, and message.';
-    errEl.classList.remove('hidden');
-    return;
+    errEl.classList.remove('hidden'); return;
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     errEl.textContent = 'Please enter a valid email address.';
-    errEl.classList.remove('hidden');
-    return;
+    errEl.classList.remove('hidden'); return;
   }
 
-  submitBtn.disabled = true;
-  submitText.textContent = 'Sending...';
-  spinner.classList.remove('hidden');
-
+  submitBtn.disabled = true; submitText.textContent = 'Sending...'; spinner.classList.remove('hidden');
   try {
     const res = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, company: company || null, email, service, budget, message, website })
+      body: JSON.stringify({ name, company: company || null, email, budget, service, message, website })
     });
-
     if (!res.ok) {
       let msg = 'Could not send your message right now.';
-      try {
-        const data = await res.json();
-        if (data?.error) msg = data.error;
-      } catch {}
+      try { const d = await res.json(); if (d?.error) msg = d.error; } catch {}
       throw new Error(msg);
     }
-
-    const items = loadSaved();
-    items.unshift({ name, company, email, service, budget, createdAt: new Date().toISOString() });
+    const items = load();
+    items.unshift({ name, company, email, budget, service, message, createdAt: new Date().toISOString() });
     localStorage.setItem(KEY, JSON.stringify(items.slice(0, 20)));
     syncSaved();
-
     document.getElementById('success-name').textContent = name;
     document.getElementById('success-service').textContent = service;
-    form.classList.add('hidden');
-    success.classList.remove('hidden');
+    form.classList.add('hidden'); success.classList.remove('hidden');
     showToast('Inquiry sent');
   } catch (err) {
-    errEl.textContent = err.message || 'Could not send right now. Please email delloqstudio@gmail.com.';
+    errEl.textContent = err.message || 'Could not send your message right now. Please email delloqstudio@gmail.com.';
     errEl.classList.remove('hidden');
   } finally {
-    submitBtn.disabled = false;
-    submitText.textContent = 'Send Inquiry';
-    spinner.classList.add('hidden');
+    submitBtn.disabled = false; submitText.textContent = 'Send Message'; spinner.classList.add('hidden');
   }
 });
 
 document.getElementById('reset-form-btn').addEventListener('click', () => {
-  form.reset();
-  success.classList.add('hidden');
-  form.classList.remove('hidden');
+  form.reset(); success.classList.add('hidden'); form.classList.remove('hidden');
 });
 </script>
 </body>
